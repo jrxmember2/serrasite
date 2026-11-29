@@ -6,9 +6,10 @@ O estado da entrega, as validações e os próximos passos estão em [docs/CONTE
 
 ## Visão geral
 
-- Direção visual inspirada na Vandslab: tipografia em grande escala, formas gráficas, identidade Serratech e transições animadas com GSAP.
-- ÂncoraHUB com SindÂncora disponível e ÂncorADV marcado como **em breve**. A rota `/ancora` apresenta o ecossistema e `/ancoradv` apresenta o futuro produto.
-- Capturas reais do SindÂncora, otimizadas em WebP, com galeria por área e ampliação acessível. As versões utilizadas ficam em `public/media/products/`.
+- Identidade em creme, ameixa e coral, com arte de abertura e transições de rolagem em GSAP.
+- Vitrine de SindÂncora, ÂncoraSign, ÂncorADV e MyProcess, com telas em WebP. Em telas menores ou com movimento reduzido, as telas aparecem junto de cada produto.
+- O ÂncoraHUB permanece em `/ancora`, com o ÂncorADV identificado como **em breve**. O MyProcess tem página própria em `/myprocess`.
+- O SindÂncora tem galeria por área e ampliação acessível. As telas dos quatro produtos ficam em `public/media/products/`.
 - Visualização da infraestrutura distribuída entre Helsinki, Nuremberg, Ohio e São Paulo, com Hetzner, AWS e Oracle. A simulação de incidente é ilustrativa e não consulta servidores.
 - Fontes locais sob Open Font License, responsividade, navegação por teclado e respeito a movimento reduzido.
 - Preparado para deploy via Docker com Nginx, incluindo fallback para rotas do React Router.
@@ -28,7 +29,7 @@ O estado da entrega, as validações e os próximos passos estão em [docs/CONTE
 serrasite/
 ├─ public/
 │  ├─ favicon.svg
-│  ├─ og-cover.svg
+│  ├─ og-cover.png
 │  ├─ robots.txt
 │  ├─ sitemap.xml
 │  └─ site.webmanifest

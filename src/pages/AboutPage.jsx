@@ -9,7 +9,7 @@ export default function AboutPage() {
       <Seo path="/sobre" />
       <PageHero
         eyebrow="Somos Serratech"
-        title="Carreira em tecnologia. Cuidado em cada escolha."
+        title="Experiência em operações que exigem mais."
         description="Somos uma fábrica de software e a desenvolvedora do ÂncoraHUB. Reunimos experiência em data centers, operações críticas, desenvolvimento em multinacionais e validação externa de cibersegurança para construir soluções que merecem a sua confiança."
         primaryAction={{
           label: 'Vamos construir juntos',
@@ -21,7 +21,9 @@ export default function AboutPage() {
           'Experiência em operações críticas',
           'Infraestrutura distribuída',
         ]}
-      />
+      >
+        <img className="editorial-photo" src="/media/foto/servidores-serratech.webp" alt="" width="960" height="770" />
+      </PageHero>
       <section className="section">
         <div className="container about-manifesto">
           <div>

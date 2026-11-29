@@ -1,5 +1,4 @@
-import { Link } from 'react-router-dom';
-import Icon from './Icon';
+import ActionButton from './ActionButton';
 import HubGlyph from './HubGlyph';
 
 export default function ProjectCTA({
@@ -7,14 +6,18 @@ export default function ProjectCTA({
   text = 'Conte o que está tomando o tempo da sua equipe. Vamos desenhar uma solução para o seu negócio ir além.',
   label = 'Converse com a Serratech',
   to = '/contato#diagnostico',
+  action,
+  eyebrow = 'Vamos construir juntos',
 }) {
   return (
     <section className="project-cta">
       <div className="container">
         <div className="project-cta-top">
-          <span className="eyebrow" data-anim="rise">
-            Vamos construir juntos
-          </span>
+          {eyebrow && (
+            <span className="eyebrow" data-anim="rise">
+              {eyebrow}
+            </span>
+          )}
           <HubGlyph />
         </div>
         <div className="project-cta-body">
@@ -25,10 +28,10 @@ export default function ProjectCTA({
           </h2>
           <div data-anim="rise">
             <p>{text}</p>
-            <Link to={to} className="btn btn-dark">
-              <span>{label}</span>
-              <Icon name="arrow" />
-            </Link>
+            <ActionButton
+              action={action ?? { label, to }}
+              className="btn btn-dark"
+            />
           </div>
         </div>
       </div>

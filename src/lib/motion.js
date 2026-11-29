@@ -2,41 +2,20 @@
 // nunca toca em window, e o HTML estático continua legível sem JS.
 let cache;
 
-// Os estados iniciais de animação escondem o conteúdo. Se o GSAP não chegar,
-// nada o revelaria — então derrubamos a classe e tudo volta a aparecer.
-export function revealAll() {
-  if (typeof document !== 'undefined') {
-    document.documentElement.classList.remove('js-motion');
-  }
-}
-
-export async function loadGsap() {
-  if (cache) return cache;
-
-  try {
-    const [{ gsap }, { ScrollTrigger }, { SplitText }] = await Promise.all([
-      import('gsap'),
-      import('gsap/ScrollTrigger'),
-      import('gsap/SplitText'),
-    ]);
-
+export function loadGsap() {
+  cache ??= Promise.all([
+    import('gsap'),
+    import('gsap/ScrollTrigger'),
+    import('gsap/SplitText'),
+  ]).then(([{ gsap }, { ScrollTrigger }, { SplitText }]) => {
     gsap.registerPlugin(ScrollTrigger, SplitText);
-    cache = { gsap, ScrollTrigger, SplitText };
-
-    return cache;
-  } catch (error) {
-    revealAll();
+    return { gsap, ScrollTrigger, SplitText };
+  }).catch(() => {
+    cache = undefined;
     return null;
-  }
-}
+  });
 
-// Rede lenta ou chunk que nunca resolve: passado o prazo, o conteúdo aparece.
-export function startMotionWatchdog(timeout = 4000) {
-  const timer = setTimeout(() => {
-    if (!cache) revealAll();
-  }, timeout);
-
-  return () => clearTimeout(timer);
+  return cache;
 }
 
 export function prefersReducedMotion() {

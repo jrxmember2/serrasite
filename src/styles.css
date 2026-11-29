@@ -610,6 +610,19 @@ main {
 
 .mobile-nav.is-open {
   visibility: visible;
+  clip-path: inset(0);
+  animation: mobile-menu-open 340ms var(--ease) both;
+}
+
+@keyframes mobile-menu-open {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav.is-open {
+    animation: none;
+  }
 }
 
 .mobile-nav-list {
@@ -2679,27 +2692,6 @@ textarea:focus {
    MOTION — estados iniciais aplicados só quando o GSAP está no comando
    ========================================================================= */
 
-.js-motion [data-anim='rise'],
-.js-motion [data-stagger-item],
-.js-motion [data-hero-meta],
-.js-motion [data-hero-body] {
-  opacity: 0;
-  transform: translateY(26px);
-}
-
-.js-motion [data-hero-meta] {
-  transform: translateY(14px);
-}
-
-.js-motion [data-anim='line'] {
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-
-.js-motion .hero-line > span {
-  transform: translateY(105%);
-}
-
 /* =========================================================================
    PÁGINAS LEGAIS — política de privacidade e afins
    Coluna de leitura estreita, hierarquia por hairline. Nenhum elemento de
@@ -3010,15 +3002,6 @@ textarea:focus {
     scroll-behavior: auto !important;
   }
 
-  .js-motion [data-anim='rise'],
-  .js-motion [data-anim='line'],
-  .js-motion [data-stagger-item],
-  .js-motion [data-hero-meta],
-  .js-motion [data-hero-body],
-  .js-motion .hero-line > span {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 /* =========================================================================

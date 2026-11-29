@@ -2,7 +2,41 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { navigation, siteConfig } from '../data/siteContent';
 import Icon from './Icon';
-import { loadGsap, prefersReducedMotion } from '../lib/motion';
+import { withGsap } from '../lib/motion';
+
+function MenuLinks({ mobile = false }) {
+  const { pathname, hash } = useLocation();
+  const className = mobile ? 'mobile-link' : 'nav-link';
+
+  return navigation.map(({ to, label }) => {
+    const [targetPath, fragment] = to.split('#');
+    if (fragment) {
+      const isActive = pathname === targetPath && hash === `#${fragment}`;
+      return (
+        <Link
+          key={to}
+          to={to}
+          className={`${className}${isActive ? ' is-active' : ''}`}
+          aria-current={isActive ? 'location' : undefined}
+        >
+          {label}
+        </Link>
+      );
+    }
+    return (
+      <NavLink
+        key={to}
+        to={to}
+        end
+        className={({ isActive }) =>
+          `${className}${isActive ? ' is-active' : ''}`
+        }
+      >
+        {label}
+      </NavLink>
+    );
+  });
+}
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -21,93 +55,25 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Barra de progresso de leitura presa ao scroll da página.
-  useEffect(() => {
-    if (prefersReducedMotion()) return undefined;
-
-    let ctx;
-    let cancelled = false;
-
-    loadGsap().then((lib) => {
-      if (cancelled || !lib || !progressRef.current) return;
-      const { gsap } = lib;
-
-      ctx = gsap.context(() => {
-        gsap.to(progressRef.current, {
-          scaleX: 1,
-          ease: 'none',
-          scrollTrigger: { start: 0, end: 'max', scrub: 0.3 },
-        });
-      });
-    });
-
-    return () => {
-      cancelled = true;
-      if (ctx) ctx.revert();
-    };
-  }, []);
-
-  // Abertura do menu mobile: cortina + entrada escalonada dos itens.
-  useEffect(() => {
-    const panel = mobileRef.current;
-    if (!panel) return undefined;
-
-    if (prefersReducedMotion()) {
-      panel.style.clipPath = mobileOpen
-        ? 'inset(0 0 0% 0)'
-        : 'inset(0 0 100% 0)';
-      return undefined;
-    }
-
-    let ctx;
-    let cancelled = false;
-
-    loadGsap().then((lib) => {
-      if (cancelled || !lib) return;
-      const { gsap } = lib;
-
-      const items = panel.querySelectorAll('[data-mobile-item]');
-
-      ctx = gsap.context(() => {
-        if (mobileOpen) {
-          gsap
-            .timeline()
-            .to(panel, {
-              clipPath: 'inset(0 0 0% 0)',
-              duration: 0.7,
-              ease: 'power4.inOut',
-            })
-            .fromTo(
-              items,
-              { y: 32, opacity: 0 },
-              {
-                y: 0,
-                opacity: 1,
-                duration: 0.6,
-                stagger: 0.055,
-                ease: 'power3.out',
-              },
-              '-=0.34',
-            );
-        } else {
-          gsap.to(panel, {
-            clipPath: 'inset(0 0 100% 0)',
-            duration: 0.55,
-            ease: 'power4.inOut',
+  useEffect(
+    () =>
+      withGsap(({ gsap }) => {
+        const media = gsap.matchMedia();
+        media.add('(prefers-reduced-motion: no-preference)', () => {
+          gsap.to(progressRef.current, {
+            scaleX: 1,
+            ease: 'none',
+            scrollTrigger: { start: 0, end: 'max', scrub: 0.3 },
           });
-        }
-      }, panel);
-    });
-
-    return () => {
-      cancelled = true;
-      if (ctx) ctx.revert();
-    };
-  }, [mobileOpen]);
+        });
+        return () => media.revert();
+      }),
+    [],
+  );
 
   useEffect(() => {
     setMobileOpen(false);
-  }, [location.pathname, location.hash]);
+  }, [location.key]);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -167,18 +133,7 @@ export default function Header() {
         </Link>
 
         <nav className="desktop-nav" aria-label="Menu principal">
-          {navigation.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === '/'}
-              className={({ isActive }) =>
-                `nav-link ${(item.to.includes('#') ? location.hash === '#infraestrutura' && location.pathname === '/' : isActive) ? 'is-active' : ''}`
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
+          <MenuLinks />
         </nav>
 
         <div className="header-actions">
@@ -211,23 +166,10 @@ export default function Header() {
         inert={mobileOpen ? undefined : ''}
       >
         <nav className="mobile-nav-list" aria-label="Menu mobile">
-          {navigation.map((item, index) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === '/'}
-              data-mobile-item
-              className={({ isActive }) =>
-                `mobile-link ${(item.to.includes('#') ? location.hash === '#infraestrutura' && location.pathname === '/' : isActive) ? 'is-active' : ''}`
-              }
-            >
-              <span className="idx">{String(index + 1).padStart(2, '0')}</span>
-              <span>{item.label}</span>
-            </NavLink>
-          ))}
+          <MenuLinks mobile />
         </nav>
 
-        <div className="mobile-foot" data-mobile-item>
+        <div className="mobile-foot">
           <Link className="mobile-portal" to="/portal-cliente">
             Acesse seu produto <Icon name="arrow" />
           </Link>
