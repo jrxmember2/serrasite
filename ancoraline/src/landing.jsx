@@ -84,6 +84,9 @@ function Header() {
         <a className="brand-link" href="#inicio">
           <Signature />
         </a>
+        <ContactLink className="button button-plain header-cta" />
+      </div>
+      <div className="chapter-dock">
         <NavLinks className="desktop-nav" />
         <details className="navigation">
           <summary>
@@ -92,7 +95,6 @@ function Header() {
           </summary>
           <NavLinks className="mobile-nav" />
         </details>
-        <ContactLink className="button button-dark header-cta" />
       </div>
     </header>
   );
@@ -142,39 +144,54 @@ function MotionControl() {
   );
 }
 
+function MediaFrame({ slot, className = '', priority = false, children }) {
+  return (
+    <div className={`media-frame ${className}`} data-scroll-frame>
+      <div className="media-surface">
+        <Visual slot={slot} priority={priority} />
+        {children}
+      </div>
+      {slot.video && <MotionControl />}
+    </div>
+  );
+}
+
 function Hero() {
   return (
     <>
       <section className="hero" id="inicio" aria-labelledby="hero-title">
-        <div className="hero-media">
-          <Visual slot={media.hero} priority />
-        </div>
         <div className="shell hero-inner">
           <p className="kicker hero-kicker">{hero.eyebrow}</p>
           <h1 id="hero-title">
             {hero.headline[0]} <em>{hero.headline[1]}</em>
           </h1>
+          <ul className="disciplines" aria-label={hero.disciplinesLabel}>
+            {hero.disciplines.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
           <div className="hero-bottom">
             <p>{hero.description}</p>
             <div className="hero-actions">
-              <a className="button button-accent" href="#pacotes">
+              <a className="button button-dark" href="#pacotes">
                 {ui.packages} <Arrow direction="down" />
               </a>
               <ContactLink
-                className="button button-outline"
+                className="button button-plain"
                 message={contact.specialist}
                 label={ui.specialist}
               />
             </div>
           </div>
         </div>
-        <MotionControl />
       </section>
-      <ul className="disciplines shell">
-        {hero.disciplines.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
+      <div className="shell">
+        <MediaFrame slot={media.hero} className="opening-film" priority>
+          <span className="film-signature" aria-hidden="true">
+            {copy.brand}
+          </span>
+        </MediaFrame>
+      </div>
     </>
   );
 }
@@ -189,11 +206,10 @@ function Concept() {
       <div className="concept-copy" data-reveal>
         <p className="kicker">{concept.label}</p>
         <h2 id="concept-title">{concept.title}</h2>
+      </div>
+      <div className="concept-description" data-reveal>
         <p className="body-large">{concept.description}</p>
         <p>{concept.resolution}</p>
-      </div>
-      <div className="concept-image frame" data-reveal>
-        <Visual slot={media.concept} />
       </div>
       <ol className="concept-flow" data-reveal>
         {concept.flow.map((item, i) => (
@@ -210,12 +226,12 @@ function Concept() {
 function Showcase() {
   return (
     <section
-      className="dark section showcase"
+      className="section showcase"
       id="showcase"
       aria-labelledby="showcase-title"
     >
       <div className="shell">
-        <div className="section-intro" data-reveal>
+        <div className="section-intro showcase-intro" data-reveal>
           <div>
             <p className="kicker">{showcase.label}</p>
             <h2 id="showcase-title">
@@ -224,24 +240,21 @@ function Showcase() {
           </div>
           <p>{showcase.description}</p>
         </div>
-        <div className="showcase-grid">
-          {showcase.items.map(({ id, title, description }) => (
-            <figure
-              className={`showcase-card showcase-${id}`}
-              key={id}
-              data-reveal
-            >
-              <div className="showcase-media frame">
-                <Visual slot={media[id]} />
-                {media[id].video && <MotionControl />}
-              </div>
-              <figcaption>
+        {showcase.items.map(({ id, title, description }, index) => (
+          <figure className="showcase-chapter" key={id}>
+            <MediaFrame slot={media[id]} className={`chapter-${id}`} />
+            <figcaption className="chapter-caption">
+              <div>
+                <span className="chapter-index" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')} /{' '}
+                  {String(showcase.items.length).padStart(2, '0')}
+                </span>
                 <h3>{title}</h3>
-                <p>{description}</p>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+              </div>
+              <p>{description}</p>
+            </figcaption>
+          </figure>
+        ))}
       </div>
     </section>
   );
@@ -520,12 +533,6 @@ export function renderHead() {
       <meta name="theme-color" content="#f8f8f2" />
       <link rel="icon" type="image/png" href={media.icon} />
       <link rel="canonical" href={`${copy.url}/`} />
-      <link
-        rel="preload"
-        as="image"
-        href={media.hero.image}
-        fetchpriority="high"
-      />
       <meta property="og:type" content="website" />
       <meta property="og:locale" content="pt_BR" />
       <meta property="og:site_name" content={copy.brand} />

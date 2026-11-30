@@ -53,6 +53,7 @@ export const ancoraLineConfig = {
     ],
     description:
       'Posicionamento, identidade e estrutura digital no mesmo lugar — para marcas que querem ser percebidas no mesmo nível em que já entregam.',
+    disciplinesLabel: 'Frentes do Âncora Line',
     disciplines: ['Identidade', 'Web', 'Canais', 'Automação', 'Conteúdo'],
   },
   concept: {
