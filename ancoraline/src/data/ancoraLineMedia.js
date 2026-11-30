@@ -1,16 +1,11 @@
 export const ancoraLineMedia = {
   // Ícone da aba e dos favoritos.
   icon: '/media/icon.png',
-  // Abertura full-bleed. Mantenha o poster correspondente ao primeiro frame.
+  // Filme após a abertura tipográfica. Mantenha o poster correspondente ao primeiro frame.
   hero: {
     image: '/media/hero.webp',
     video: '/media/hero.mp4',
     alt: '',
-  },
-  // Imagem lateral do conceito. Mostra o trabalho de identidade em suportes físicos.
-  concept: {
-    image: '/media/identity.webp',
-    alt: 'Cartão de visita, guia visual e fotografia na identidade de um estúdio de arquitetura',
   },
   // Showcase: estudo visual de marca e suas aplicações.
   identity: {
