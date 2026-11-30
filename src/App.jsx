@@ -1,5 +1,11 @@
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import {
+  BrowserRouter,
+  Route,
+  Routes,
+  useLocation,
+  useNavigationType,
+} from 'react-router-dom';
+import { useEffect, useRef } from 'react';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
@@ -8,6 +14,7 @@ import SolutionsPage from './pages/SolutionsPage';
 import SoftwareFactoryPage from './pages/SoftwareFactoryPage';
 import AncoraPage from './pages/AncoraPage';
 import AncorAdvPage from './pages/AncorAdvPage';
+import MyProcessPage from './pages/MyProcessPage';
 import AncoraSignPage from './pages/AncoraSignPage';
 import AppSindicoPage from './pages/AppSindicoPage';
 import ContactPage from './pages/ContactPage';
@@ -15,143 +22,178 @@ import ClientPortalPage from './pages/ClientPortalPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import RebecaAppPrivacyPage from './pages/RebecaAppPrivacyPage';
 import NotFoundPage from './pages/NotFoundPage';
-import {
-  countUp,
-  loadGsap,
-  prefersReducedMotion,
-  revealAll,
-  startMotionWatchdog,
-} from './lib/motion';
+import { countUp, prefersReducedMotion, withGsap } from './lib/motion';
 
 export function Layout() {
   const location = useLocation();
+  const navigationType = useNavigationType();
+  const mainRef = useRef(null);
+  const previousPath = useRef(location.pathname);
+  const scrollEntries = useRef(new Map());
 
-  useEffect(() => startMotionWatchdog(), []);
+  useEffect(
+    () =>
+      withGsap(({ gsap, ScrollTrigger, SplitText }) => {
+        const media = gsap.matchMedia();
+        media.add(
+          '(prefers-reduced-motion: no-preference)',
+          () => {
+            const reveal = (targets, trigger, stagger = 0) => {
+              gsap.from(targets, {
+                opacity: 0,
+                y: 22,
+                duration: 0.65,
+                ease: 'power3.out',
+                stagger,
+                scrollTrigger: { trigger, start: 'top 94%', once: true },
+              });
+            };
 
-  // Revelações por scroll. Recriadas a cada rota porque os alvos mudam.
+            gsap.utils
+              .toArray('[data-anim="rise"]')
+              .forEach((node) => reveal(node, node));
+            gsap.utils.toArray('[data-stagger]').forEach((group) => {
+              const items = group.querySelectorAll('[data-stagger-item]');
+              if (items.length) reveal(items, group, 0.07);
+            });
+
+            const splits = gsap.utils.toArray('[data-anim="lines"]').map(
+              (node) =>
+                new SplitText(node, {
+                  type: 'lines',
+                  mask: 'lines',
+                  autoSplit: true,
+                  onSplit: (split) =>
+                    gsap.from(split.lines, {
+                      yPercent: 100,
+                      duration: 0.75,
+                      stagger: 0.08,
+                      ease: 'power3.out',
+                      scrollTrigger: {
+                        trigger: node,
+                        start: 'top 92%',
+                        once: true,
+                      },
+                    }),
+                }),
+            );
+
+            gsap.utils.toArray('[data-anim="line"]').forEach((node) => {
+              gsap.from(node, {
+                scaleX: 0,
+                transformOrigin: 'left center',
+                duration: 0.8,
+                ease: 'power3.out',
+                scrollTrigger: { trigger: node, start: 'top 94%', once: true },
+              });
+            });
+            gsap.utils.toArray('[data-parallax]').forEach((node) => {
+              const depth = Number(node.dataset.parallax) || 6;
+              gsap.fromTo(
+                node,
+                { yPercent: -depth },
+                {
+                  yPercent: depth,
+                  ease: 'none',
+                  scrollTrigger: {
+                    trigger: node,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: true,
+                  },
+                },
+              );
+            });
+            gsap.utils
+              .toArray('[data-counter]')
+              .forEach((node) => countUp(gsap, node));
+            ScrollTrigger.refresh();
+
+            return () => splits.forEach((split) => split.revert());
+          },
+          mainRef,
+        );
+        return () => media.revert();
+      }, mainRef),
+    [location.pathname],
+  );
+
   useEffect(() => {
-    if (prefersReducedMotion()) {
-      revealAll();
-      return undefined;
-    }
-
-    let ctx;
-    let cancelled = false;
-
-    Promise.all([loadGsap(), document.fonts?.ready]).then(([lib]) => {
-      if (cancelled || !lib) return;
-      const { gsap, ScrollTrigger, SplitText } = lib;
-      const splits = [];
-
-      ctx = gsap.context(() => {
-        gsap.utils.toArray('[data-anim="rise"]').forEach((node) => {
-          gsap.to(node, {
-            opacity: 1,
-            y: 0,
-            duration: 0.9,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: node, start: 'top 88%' },
-          });
-        });
-
-        gsap.utils.toArray('[data-anim="line"]').forEach((node) => {
-          gsap.to(node, {
-            scaleX: 1,
-            duration: 1.1,
-            ease: 'power3.inOut',
-            scrollTrigger: { trigger: node, start: 'top 92%' },
-          });
-        });
-
-        gsap.utils.toArray('[data-stagger]').forEach((group) => {
-          const items = group.querySelectorAll('[data-stagger-item]');
-          if (!items.length) return;
-
-          gsap.to(items, {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            ease: 'power3.out',
-            stagger: 0.07,
-            scrollTrigger: { trigger: group, start: 'top 82%' },
-          });
-        });
-
-        // Títulos que sobem linha a linha por trás de uma máscara. O SplitText
-        // recorta no cliente, então o HTML pré-renderizado segue sendo um h2
-        // inteiro para o buscador.
-        gsap.utils.toArray('[data-anim="lines"]').forEach((node) => {
-          // `mask: 'lines'` embrulha cada linha em um recorte próprio — é o que
-          // faz o texto surgir por trás da linha anterior em vez de deslizar solto.
-          const split = new SplitText(node, {
-            type: 'lines',
-            mask: 'lines',
-            linesClass: 'split-line',
-          });
-          splits.push(split);
-
-          gsap.from(split.lines, {
-            yPercent: 118,
-            duration: 1,
-            ease: 'power4.out',
-            stagger: 0.08,
-            scrollTrigger: { trigger: node, start: 'top 86%' },
-          });
-        });
-
-        // Deslocamento preso ao scroll: dá profundidade sem tirar nada do lugar.
-        gsap.utils.toArray('[data-parallax]').forEach((node) => {
-          const depth = Number(node.dataset.parallax) || 6;
-
-          gsap.fromTo(
-            node,
-            { yPercent: depth * -1 },
-            {
-              yPercent: depth,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: node,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: true,
-              },
-            },
-          );
-        });
-
-        gsap.utils
-          .toArray('[data-counter]')
-          .forEach((node) => countUp(gsap, node));
-
-        // O SplitText reescreve o DOM do título; desfazê-lo no revert devolve o
-        // texto original antes que o React remonte a rota seguinte.
-        return () => splits.forEach((split) => split.revert());
-      });
-
-      ScrollTrigger.refresh();
-    });
-
+    const previousRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = 'manual';
     return () => {
-      cancelled = true;
-      if (ctx) ctx.revert();
+      window.history.scrollRestoration = previousRestoration;
     };
-  }, [location.pathname]);
+  }, []);
 
   useEffect(() => {
-    const raf = window.requestAnimationFrame(() => {
-      if (location.hash) {
-        const target = document.querySelector(location.hash);
+    const { key, pathname, hash } = location;
+    const main = mainRef.current;
+    const entries = scrollEntries.current;
+    const saved = navigationType === 'POP' ? entries.get(key) : undefined;
+    const changedPage = previousPath.current !== pathname;
+    previousPath.current = pathname;
+    const entry = saved ?? { y: 0 };
+
+    const rememberScroll = () => {
+      entry.y = window.scrollY;
+    };
+    const rememberLink = (event) => {
+      const link = event.target.closest('[data-return-focus]');
+      if (
+        !link ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      entry.focusId = link.id;
+      rememberScroll();
+    };
+
+    const frame = window.requestAnimationFrame(() => {
+      if (saved) {
+        const focusedLink =
+          saved.focusId && document.getElementById(saved.focusId);
+        if (focusedLink || changedPage) {
+          (focusedLink || main)?.focus({ preventScroll: true });
+        }
+        window.scrollTo(0, saved.y);
+      } else {
+        const target = getFragmentTarget(hash);
+        if (target?.hasAttribute('data-fragment-focus')) {
+          target.focus({ preventScroll: true });
+        } else if (changedPage) {
+          main?.focus({ preventScroll: true });
+        }
+
         if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          return;
+          target.scrollIntoView({
+            behavior:
+              changedPage || navigationType === 'POP' || prefersReducedMotion()
+                ? 'auto'
+                : 'smooth',
+            block: 'start',
+          });
+        } else {
+          window.scrollTo(0, 0);
         }
       }
 
-      window.scrollTo(0, 0);
+      rememberScroll();
+      entries.set(key, entry);
+      window.addEventListener('scroll', rememberScroll, { passive: true });
+      main?.addEventListener('click', rememberLink, true);
     });
 
-    return () => window.cancelAnimationFrame(raf);
-  }, [location.pathname, location.hash]);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', rememberScroll);
+      main?.removeEventListener('click', rememberLink, true);
+    };
+  }, [location, navigationType]);
 
   return (
     <div className="site-shell">
@@ -159,7 +201,7 @@ export function Layout() {
         Ir para o conteúdo
       </a>
       <Header />
-      <main id="conteudo" tabIndex="-1">
+      <main id="conteudo" tabIndex="-1" ref={mainRef}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/sobre" element={<AboutPage />} />
@@ -170,6 +212,7 @@ export function Layout() {
           />
           <Route path="/ancora" element={<AncoraPage />} />
           <Route path="/ancoradv" element={<AncorAdvPage />} />
+          <Route path="/myprocess" element={<MyProcessPage />} />
           <Route path="/ancorasign" element={<AncoraSignPage />} />
           <Route path="/app-sindico" element={<AppSindicoPage />} />
           <Route path="/contato" element={<ContactPage />} />
@@ -188,6 +231,16 @@ export function Layout() {
       <Footer />
     </div>
   );
+}
+
+function getFragmentTarget(hash) {
+  if (!hash) return null;
+  const fragment = hash.slice(1);
+  try {
+    return document.getElementById(decodeURIComponent(fragment));
+  } catch {
+    return document.getElementById(fragment);
+  }
 }
 
 export default function App() {

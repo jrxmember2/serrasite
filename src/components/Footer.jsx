@@ -12,7 +12,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="container">
         <div className="footer-top">
-          <div className="footer-brand" data-anim="rise">
+          <div className="footer-brand">
             <Link
               className="brand"
               to="/"
@@ -42,7 +42,7 @@ export default function Footer() {
               </div>
             )}
           </div>
-          <div className="footer-col" data-anim="rise">
+          <div className="footer-col">
             <h3>Explore</h3>
             <ul className="footer-list">
               {navigation.map((item) => (
@@ -55,7 +55,7 @@ export default function Footer() {
               </li>
             </ul>
           </div>
-          <div className="footer-col" data-anim="rise">
+          <div className="footer-col">
             <h3>Nossos produtos</h3>
             <ul className="footer-list">
               {featuredProducts.map((item) => (
@@ -68,7 +68,7 @@ export default function Footer() {
               </li>
             </ul>
           </div>
-          <div className="footer-col" data-anim="rise">
+          <div className="footer-col">
             <h3>Vamos conversar</h3>
             <ul className="footer-list">
               <li>
@@ -87,9 +87,6 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-        <div className="footer-wordmark" aria-hidden="true">
-          <span>Serratech</span>
-        </div>
         <div className="footer-legal" aria-label="Dados cadastrais">
           <span>
             Razão social: {siteConfig.legalName}
@@ -103,7 +100,6 @@ export default function Footer() {
           <Link to="/legal/politica-de-privacidade">
             Política de privacidade
           </Link>
-          <p>Desenvolvido pela Serratech.</p>
         </div>
       </div>
     </footer>

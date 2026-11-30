@@ -55,16 +55,14 @@ export default function OperationDiagram() {
           .to(lines, { strokeDashoffset: 0, duration: 1.1, stagger: 0.1, ease: 'power2.inOut' }, '-=0.4')
           .to(ticks, { opacity: 1, duration: 0.5, stagger: 0.06 }, '-=0.7');
 
-        // Fluxo contínuo percorrendo o eixo central: a operação em movimento.
         gsap.fromTo(
           '.diagram-flow',
           { strokeDashoffset: 120 },
           {
             strokeDashoffset: -120,
-            duration: 2.4,
+            duration: 1.2,
             ease: 'none',
-            repeat: -1,
-            delay: 1.4,
+            scrollTrigger: { trigger: rootRef.current, start: 'top 78%', once: true },
           },
         );
       }, rootRef);
@@ -93,7 +91,6 @@ export default function OperationDiagram() {
           <path key={d} className="diagram-line" d={d} />
         ))}
 
-        {/* pulso que corre pelo eixo central */}
         <path
           className="diagram-line is-live diagram-flow"
           d="M230 66 V168"

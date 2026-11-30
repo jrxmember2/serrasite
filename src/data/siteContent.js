@@ -34,18 +34,40 @@ export const featuredProducts = [
   { title: 'SindÂncora', to: '/app-sindico' },
   { title: 'ÂncoraSign', to: '/ancorasign' },
   { title: 'ÂncorADV · Em breve', to: '/ancoradv' },
+  { title: 'MyProcess', to: '/myprocess' },
 ];
-export const contactInterests = [
-  'Fábrica de software',
-  'SindÂncora',
-  'ÂncoraSign',
-  'ÂncorADV',
-  'Parceria com administradora',
-  'Integração e automação',
-  'Infraestrutura e segurança',
-  'Suporte',
-  'Outro',
+export const contactTopics = [
+  {
+    name: 'Projetos e serviços',
+    interests: [
+      'Fábrica de software',
+      'Integração e automação',
+      'Infraestrutura e segurança',
+    ],
+  },
+  {
+    name: 'Produtos',
+    interests: [
+      'ÂncoraHUB',
+      'SindÂncora',
+      'ÂncoraSign',
+      'ÂncorADV',
+      'MyProcess',
+    ],
+  },
+  {
+    name: 'Parcerias e suporte',
+    interests: ['Parceria com administradora', 'Suporte', 'Outro'],
+  },
 ];
+
+export function presentationContact(interest) {
+  const query = new URLSearchParams({
+    interesse: interest,
+    objetivo: 'apresentacao',
+  });
+  return `/contato?${query}#diagnostico`;
+}
 
 export const factoryPitch =
   'Software sob medida para simplificar o trabalho, proteger informações e devolver tempo para novos negócios. A Serratech reúne desenvolvimento e experiência em operação para cuidar do seu projeto, do primeiro diagnóstico à evolução do sistema.';

@@ -1,10 +1,9 @@
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
 import PageHero from '../components/PageHero';
-import ProductMockups from '../components/ProductMockups';
 import ProjectCTA from '../components/ProjectCTA';
 import Icon from '../components/Icon';
-import { siteConfig } from '../data/siteContent';
+import { products } from '../data/products';
 
 const benefits = [
   {
@@ -34,13 +33,11 @@ export default function AncoraSignPage() {
     <>
       <Seo path="/ancorasign" />
       <PageHero
-        eyebrow="ÂncoraHUB · ÂncoraSign · Pronto"
-        title="Assinatura que conclui o trabalho."
-        description="Envie, assine e acompanhe documentos com uma experiência clara para quem prepara, assina e precisa provar o que aconteceu. ÂncoraSign é o produto de assinatura eletrônica da Serratech, conectado ao ecossistema ÂncoraHUB."
-        primaryAction={{
-          label: 'Conhecer planos e começar',
-          href: siteConfig.ancoraSignUrl + '/planos',
-        }}
+        eyebrow="ÂncoraHUB · Assinatura eletrônica"
+        title="ÂncoraSign"
+        description="Prepare, envie e acompanhe documentos para assinatura eletrônica. Consulte o histórico e as evidências do processo no mesmo lugar."
+        product={products.ancorasign}
+        primaryAction={products.ancorasign.plans}
         secondaryAction={{
           label: 'Falar com a Serratech',
           to: '/contato?interesse=ÂncoraSign#diagnostico',
@@ -52,17 +49,15 @@ export default function AncoraSignPage() {
           'Desenvolvido pela Serratech',
         ]}
       />
-      <ProductMockups only="ancorasign" />
-      <section className="ancorasign-proof-section">
+      <section className="section">
         <div className="container">
           <div className="section-head">
             <div>
-              <span className="eyebrow" data-anim="rise">Mais do que uma assinatura</span>
-              <h2 data-anim="lines">O documento<br />continua falando.</h2>
+              <span className="eyebrow" data-anim="rise">Da preparação à validação</span>
+              <h2 data-anim="lines">Acompanhe cada etapa do documento.</h2>
             </div>
             <p className="lead" data-anim="rise">
-              Uma assinatura boa não termina no clique. Ela deixa clareza para
-              a equipe, confiança para o cliente e evidências para o futuro.
+              Organize quem precisa assinar, acompanhe o envio e reúna o registro de conclusão para consultas futuras.
             </p>
           </div>
           <div className="ancorasign-benefit-grid" data-stagger>
@@ -75,7 +70,7 @@ export default function AncoraSignPage() {
             ))}
           </div>
           <div className="ancorasign-note" data-anim="rise">
-            <span className="ancorasign-note-mark">Â</span>
+            <img src="/media/ancorasign-seal-authenticity.png" alt="" width="64" height="64" loading="lazy" />
             <p>
               <strong>Uma marca do ecossistema ÂncoraHUB.</strong> O ÂncoraSign
               pode operar sozinho, mas fica ainda mais forte quando conversa
@@ -88,10 +83,10 @@ export default function AncoraSignPage() {
         </div>
       </section>
       <ProjectCTA
-        title={'Seu próximo documento\npode terminar hoje.'}
-        text="Conheça a experiência do ÂncoraSign, escolha o caminho que faz sentido para sua operação e comece com a segurança da Serratech."
-        label="Começar no ÂncoraSign"
-        to="/contato?interesse=ÂncoraSign#diagnostico"
+        title="Escolha como começar com o ÂncoraSign."
+        text="Conheça os planos e encontre uma opção para o volume de assinaturas da sua equipe."
+        action={products.ancorasign.plans}
+        eyebrow={null}
       />
     </>
   );

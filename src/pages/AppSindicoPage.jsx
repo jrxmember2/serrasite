@@ -1,10 +1,13 @@
-import { useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import Seo from '../components/Seo';
 import PageHero from '../components/PageHero';
 import Icon from '../components/Icon';
 import ProjectCTA from '../components/ProjectCTA';
-import { playStoreUrl } from '../data/siteContent';
+import { playStoreUrl, presentationContact } from '../data/siteContent';
+import { products, sindancoraMaintenance } from '../data/products';
+
+const presentationLink = presentationContact(products.sindancora.name);
 
 const screens = [
   {
@@ -16,12 +19,12 @@ const screens = [
     alt: 'Painel real do SindÂncora com visão do condomínio, ações rápidas e indicadores',
   },
   {
-    id: 'manutencoes',
+    id: sindancoraMaintenance.id,
     label: 'Manutenções',
-    src: '/media/products/panel-maintenance-index.webp',
+    src: sindancoraMaintenance.image,
     title: 'Antecipe o que precisa de cuidado.',
     text: 'Organize as manutenções do condomínio e acompanhe prazos, responsáveis e registros. Mais clareza para planejar a rotina.',
-    alt: 'Tela real de manutenções do SindÂncora com planejamento e acompanhamento',
+    alt: sindancoraMaintenance.alt,
   },
   {
     id: 'atendimento',
@@ -82,10 +85,20 @@ const benefits = [
 ];
 
 export default function AppSindicoPage() {
+  const [searchParams] = useSearchParams();
+  const requestedScreen = searchParams.get('tela');
   const [selected, setSelected] = useState(0);
   const dialogRef = useRef(null);
   const tabsRef = useRef(null);
   const screen = screens[selected];
+  useEffect(() => {
+    setSelected(
+      Math.max(
+        0,
+        screens.findIndex((item) => item.id === requestedScreen),
+      ),
+    );
+  }, [requestedScreen]);
   const handleTabKey = (event, index) => {
     let next;
     if (event.key === 'ArrowRight') next = (index + 1) % screens.length;
@@ -102,31 +115,36 @@ export default function AppSindicoPage() {
     <>
       <Seo path="/app-sindico" />
       <PageHero
-        eyebrow="ÂncoraHUB · SindÂncora · Disponível"
-        title="Sua gestão flui. Seu tempo volta."
+        eyebrow="ÂncoraHUB · Gestão condominial"
+        title="SindÂncora"
         description="Atendimento, manutenção, comunicação e documentos conectados para síndicos profissionais e moradores. Um software desenvolvido pela Serratech para organizar o trabalho, proteger as informações e abrir espaço para novos negócios."
-        primaryAction={{
+        product={products.sindancora}
+        primaryAction={products.sindancora.plans}
+        secondaryAction={{
           label: 'Solicitar uma apresentação',
-          to: '/contato?interesse=Sind%C3%82ncora#diagnostico',
+          to: presentationLink,
         }}
-        secondaryAction={{ label: 'Baixar o app Android', href: playStoreUrl }}
         highlights={[
           'Sistema web e aplicativo',
           'Administradoras parceiras',
           'Desenvolvido pela Serratech',
         ]}
       />
-      <section className="product-gallery" id="telas">
+      <section
+        className="product-gallery"
+        id="telas"
+        aria-labelledby="telas-titulo"
+        tabIndex={-1}
+        data-fragment-focus
+      >
         <div className="container">
           <div className="section-head">
             <div>
               <span className="eyebrow" data-anim="rise">
                 Por dentro do SindÂncora
               </span>
-              <h2 data-anim="lines">
-                Software real.
-                <br />
-                Na sua rotina real.
+              <h2 data-anim="lines" id="telas-titulo">
+                Da manutenção ao portal do morador.
               </h2>
             </div>
             <p className="lead" data-anim="rise">
@@ -194,9 +212,14 @@ export default function AppSindicoPage() {
           </div>
           <div className="gallery-foot">
             <span>Capturas reais do sistema em ambiente de demonstração.</span>
-            <Link to="/contato?interesse=Sind%C3%82ncora#diagnostico">
-              Vamos apresentar para você ↗
-            </Link>
+            <div className="gallery-foot-links">
+              <Link to={presentationLink}>
+                Solicitar uma apresentação <Icon name="arrow" />
+              </Link>
+              <a href={playStoreUrl}>
+                Baixar o app Android <Icon name="arrow" />
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -281,10 +304,10 @@ export default function AppSindicoPage() {
         </div>
       </section>
       <ProjectCTA
-        title={'Veja o SindÂncora\nna sua operação.'}
-        text="Conte como é a sua rotina. Vamos apresentar o sistema e conversar sobre o que faz sentido para o seu trabalho."
-        label="Agendar uma apresentação"
-        to="/contato?interesse=Sind%C3%82ncora#diagnostico"
+        title="Encontre um plano para a sua gestão."
+        text="Compare os planos do SindÂncora e veja quais recursos atendem à rotina do seu condomínio."
+        action={products.sindancora.plans}
+        eyebrow={null}
       />
     </>
   );

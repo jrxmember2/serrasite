@@ -24,14 +24,23 @@ const solutions = [
     id: 'ancorahub',
     title: 'Ecossistema ÂncoraHUB',
     description:
-      'Software próprio, desenvolvido pela Serratech: SindÂncora para a rotina de síndicos e ÂncorADV para advogados, em breve.',
+      'Software próprio para a gestão condominial e a assinatura de documentos. A solução para escritórios de advocacia está em desenvolvimento.',
     items: [
       'SindÂncora disponível',
+      'ÂncoraSign disponível',
       'ÂncorADV em breve',
       'Tecnologia Serratech',
     ],
     to: '/ancora',
     label: 'Explore o ÂncoraHUB',
+  },
+  {
+    id: 'api-juridica',
+    title: 'API de informação processual',
+    description: 'O MyProcess integra consultas processuais e publicações judiciais aos fluxos do seu software.',
+    items: ['Consultas CNJ', 'Publicações por OAB', 'Histórico de uso'],
+    to: '/myprocess',
+    label: 'Conheça o MyProcess',
   },
   {
     id: 'automacoes',
@@ -76,7 +85,6 @@ export default function SolutionsPage() {
               data-anim="rise"
             >
               <div className="catalog-head">
-                <span className="eyebrow">Soluções Serratech</span>
                 <h2>{item.title}</h2>
                 <p>{item.description}</p>
                 <Link className="text-link" to={item.to}>

@@ -1,9 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import PageHero from '../components/PageHero';
 import Seo from '../components/Seo';
 import Icon from '../components/Icon';
-import { contactInterests, siteConfig } from '../data/siteContent';
+import { contactTopics, siteConfig } from '../data/siteContent';
+
+const emailLink = 'mailto:' + siteConfig.contactEmail;
+const hasWhatsApp =
+  /^https:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//.test(
+    siteConfig.whatsappUrl,
+  );
 
 export default function ContactPage() {
   const [searchParams] = useSearchParams();
@@ -12,111 +17,135 @@ export default function ContactPage() {
     requestedInterest === 'parceria'
       ? 'Parceria com administradora'
       : requestedInterest;
+  const wantsPresentation = searchParams.get('objetivo') === 'apresentacao';
   const [interest, setInterest] = useState('');
   const [prepared, setPrepared] = useState(null);
+  const [edited, setEdited] = useState(false);
+  const [copyResult, setCopyResult] = useState(null);
   const mailRef = useRef(null);
+  const copyTextRef = useRef(null);
+  const copyStatus = copyResult?.draft === prepared ? copyResult.status : '';
+  const topic =
+    wantsPresentation && interest
+      ? `Apresentação · ${interest}`
+      : 'Sua mensagem';
+
   useEffect(() => {
-    setInterest(
-      contactInterests.includes(initialInterest) ? initialInterest : '',
+    const validInterest = contactTopics.some((group) =>
+      group.interests.includes(initialInterest),
     );
+    setInterest(validInterest ? initialInterest : '');
     setPrepared(null);
-  }, [initialInterest]);
+    setEdited(false);
+    setCopyResult(null);
+  }, [initialInterest, wantsPresentation]);
+
+  useEffect(() => {
+    if (copyStatus === 'manual') {
+      copyTextRef.current?.focus();
+      copyTextRef.current?.select();
+    }
+  }, [copyStatus]);
+
   const handleSubmit = (event) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    const subject = 'Contato Serratech · ' + data.get('interest');
-    const body = [
-      'Olá, equipe Serratech!',
-      '',
+    const selectedInterest = data.get('interest');
+    const subject = wantsPresentation
+      ? 'Pedido de apresentação · ' + selectedInterest
+      : 'Contato Serratech · ' + selectedInterest;
+    const details = [
+      wantsPresentation ? 'Gostaria de solicitar uma apresentação.' : '',
       'Nome: ' + data.get('name'),
-      'Empresa / escritório / condomínio: ' + data.get('company'),
+      data.get('company')
+        ? 'Empresa / escritório / condomínio: ' + data.get('company')
+        : '',
       'E-mail: ' + data.get('email'),
-      'Telefone: ' + (data.get('phone') || 'Não informado'),
-      'Interesse: ' + data.get('interest'),
-      '',
-      String(data.get('message')),
-    ].join('\n');
+      data.get('phone') ? 'Telefone: ' + data.get('phone') : '',
+      'Interesse: ' + selectedInterest,
+    ]
+      .filter(Boolean)
+      .join('\n');
+    const body = ['Olá, equipe Serratech!', details, data.get('message')].join(
+      '\n\n',
+    );
+
     setPrepared({
+      body,
       href:
-        'mailto:' +
-        siteConfig.contactEmail +
+        emailLink +
         '?subject=' +
         encodeURIComponent(subject) +
         '&body=' +
         encodeURIComponent(body),
     });
+    setEdited(false);
+    setCopyResult(null);
     requestAnimationFrame(() => mailRef.current?.focus());
   };
-  const hasWhatsApp =
-    /^https:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//.test(
-      siteConfig.whatsappUrl,
-    );
+
+  const handleEdit = () => {
+    if (!prepared) return;
+    setPrepared(null);
+    setCopyResult(null);
+    setEdited(true);
+  };
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(prepared.body);
+      setCopyResult({ draft: prepared, status: 'copied' });
+    } catch {
+      setCopyResult({ draft: prepared, status: 'manual' });
+    }
+  };
+
   return (
     <>
       <Seo path="/contato" />
-      <PageHero
-        eyebrow="Vamos conversar"
-        title="O próximo passo começa com o seu desafio."
-        description="Conte o que está tomando tempo da sua equipe. Vamos conversar sobre software, ÂncoraHUB, automação ou uma parceria para fazer o seu negócio avançar."
-        highlights={[
-          'Fábrica de software',
-          'ÂncoraHUB',
-          'Administradoras parceiras',
-        ]}
-      />
-      <section className="section" id="diagnostico">
+      <section className="section contact-section">
         <div className="container contact-layout">
-          <aside className="contact-aside" id="canais">
-            <span className="eyebrow">Conversa com quem constrói</span>
-            <h2 data-anim="lines">
-              De pessoa
-              <br />
-              para pessoa.
-            </h2>
-            <p>
-              Você traz o contexto. Nós ajudamos a desenhar o caminho. O
-              primeiro passo é entender a sua operação e o que pode melhorar.
+          <div className="contact-intro">
+            <h1>Fale com a Serratech.</h1>
+            <p className="lead">
+              Converse com nossa equipe sobre um projeto, um produto ou uma
+              parceria.
             </p>
-            <a href={'mailto:' + siteConfig.contactEmail}>
-              {siteConfig.contactEmail}
-            </a>
-            {hasWhatsApp && (
-              <div>
-                <a className="text-link" href={siteConfig.whatsappUrl}>
-                  Converse pelo WhatsApp <Icon name="arrow" />
-                </a>
-              </div>
-            )}
-            <span className="micro-label">Atendimento</span>
-            <p className="contact-hours">
-              {siteConfig.serviceHours}
-              <br />
-              {siteConfig.serviceRegion}
-            </p>
-          </aside>
+          </div>
+
           <form
             className="form-block"
+            aria-labelledby="diagnostico"
             onSubmit={handleSubmit}
-            onChange={() => setPrepared(null)}
+            onChange={handleEdit}
           >
+            <div className="contact-form-intro">
+              <h2 id="diagnostico" tabIndex={-1} data-fragment-focus>
+                {topic}
+              </h2>
+              <p id="contact-send-instructions">
+                Prepare um rascunho para abrir no seu aplicativo de e-mail ou
+                copie o texto para outro canal.
+              </p>
+              <div className="contact-channels" id="canais">
+                <a className="text-link" href={emailLink}>
+                  <Icon name="mail" /> {siteConfig.contactEmail}
+                </a>
+                {hasWhatsApp && (
+                  <a className="text-link" href={siteConfig.whatsappUrl}>
+                    <Icon name="message" /> WhatsApp
+                  </a>
+                )}
+              </div>
+            </div>
+
             <div className="form-grid">
               <label>
                 <span>Seu nome</span>
                 <input
                   name="name"
                   autoComplete="name"
-                  placeholder="Como podemos chamar você?"
                   maxLength="100"
-                  required
-                />
-              </label>
-              <label>
-                <span>Empresa, escritório ou condomínio</span>
-                <input
-                  name="company"
-                  autoComplete="organization"
-                  placeholder="Onde você atua?"
-                  maxLength="150"
                   required
                 />
               </label>
@@ -126,23 +155,12 @@ export default function ContactPage() {
                   name="email"
                   type="email"
                   autoComplete="email"
-                  placeholder="voce@empresa.com.br"
                   maxLength="150"
                   required
                 />
               </label>
-              <label>
-                <span>Telefone / WhatsApp (opcional)</span>
-                <input
-                  name="phone"
-                  type="tel"
-                  autoComplete="tel"
-                  placeholder="(11) 99999-9999"
-                  maxLength="30"
-                />
-              </label>
               <label className="full-width">
-                <span>Sobre o que vamos conversar?</span>
+                <span>Assunto</span>
                 <select
                   name="interest"
                   value={interest}
@@ -150,51 +168,124 @@ export default function ContactPage() {
                   required
                 >
                   <option value="" disabled>
-                    Selecione o seu interesse
+                    Selecione um assunto
                   </option>
-                  {contactInterests.map((item) => (
-                    <option key={item} value={item}>
-                      {item}
-                    </option>
+                  {contactTopics.map((group) => (
+                    <optgroup key={group.name} label={group.name}>
+                      {group.interests.map((name) => (
+                        <option key={name} value={name}>
+                          {name}
+                        </option>
+                      ))}
+                    </optgroup>
                   ))}
                 </select>
               </label>
               <label className="full-width">
-                <span>Conte o seu desafio</span>
-                <textarea
-                  name="message"
-                  rows="5"
-                  maxLength="1500"
-                  placeholder="Como é o seu fluxo hoje? O que você gostaria de simplificar?"
-                  required
-                />
+                <span>
+                  {wantsPresentation
+                    ? 'O que você quer conhecer?'
+                    : 'Como podemos ajudar?'}
+                </span>
+                <textarea name="message" rows="4" maxLength="1500" required />
               </label>
+              <details className="contact-optional full-width">
+                <summary>
+                  Adicionar empresa ou telefone <Icon name="arrow" />
+                </summary>
+                <div className="form-grid">
+                  <label>
+                    <span>Empresa, escritório ou condomínio</span>
+                    <input
+                      name="company"
+                      autoComplete="organization"
+                      maxLength="150"
+                    />
+                  </label>
+                  <label>
+                    <span>Telefone ou WhatsApp</span>
+                    <input
+                      name="phone"
+                      type="tel"
+                      autoComplete="tel"
+                      maxLength="30"
+                    />
+                  </label>
+                </div>
+              </details>
             </div>
-            <button className="btn" type="submit">
-              <span>Preparar mensagem</span>
-              <Icon name="arrow" />
+
+            <button
+              className="btn"
+              type="submit"
+              aria-describedby="contact-send-instructions"
+            >
+              Preparar mensagem <Icon name="arrow" />
             </button>
             <p className="form-note">
-              Você poderá revisar e enviar pelo seu aplicativo de e-mail. Seus
-              dados serão usados para responder ao contato, conforme a nossa{' '}
+              Usamos seus dados para responder ao contato. Consulte a nossa{' '}
               <Link to="/legal/politica-de-privacidade">
                 política de privacidade
               </Link>
               .
             </p>
+            <p className="message-update" role="status">
+              {edited
+                ? 'Mensagem editada. Prepare o rascunho novamente para atualizá-lo.'
+                : ''}
+            </p>
+
             {prepared && (
-              <div className="message-ready" role="status">
+              <div
+                className="message-ready"
+                aria-labelledby="message-ready-title"
+              >
+                <h3 id="message-ready-title">Mensagem pronta</h3>
                 <p>
-                  Sua mensagem está pronta. Abra o e-mail para revisar e enviar
-                  à Serratech.
+                  Abra seu e-mail para revisar e enviar ou copie o rascunho.
                 </p>
-                <a ref={mailRef} href={prepared.href} className="btn">
-                  <span>Abrir no meu e-mail</span>
-                  <Icon name="mail" />
-                </a>
+                <div className="button-row">
+                  <a ref={mailRef} href={prepared.href} className="btn">
+                    Abrir no meu e-mail <Icon name="mail" />
+                  </a>
+                  <button
+                    className="btn btn-secondary"
+                    type="button"
+                    onClick={handleCopy}
+                  >
+                    Copiar mensagem
+                  </button>
+                  {hasWhatsApp && (
+                    <a className="text-link" href={siteConfig.whatsappUrl}>
+                      Abrir WhatsApp <Icon name="arrow" />
+                    </a>
+                  )}
+                </div>
+                <p className="message-update" role="status">
+                  {copyStatus === 'copied' ? 'Mensagem copiada.' : ''}
+                  {copyStatus === 'manual'
+                    ? 'Copie o texto selecionado abaixo.'
+                    : ''}
+                </p>
+                {copyStatus === 'manual' && (
+                  <label className="message-copy">
+                    <span>Texto da mensagem</span>
+                    <textarea
+                      ref={copyTextRef}
+                      readOnly
+                      rows="5"
+                      value={prepared.body}
+                    />
+                  </label>
+                )}
               </div>
             )}
           </form>
+          <p className="contact-hours">
+            {siteConfig.serviceHours}
+            <br />
+            {siteConfig.serviceRegion}
+          </p>
         </div>
       </section>
     </>

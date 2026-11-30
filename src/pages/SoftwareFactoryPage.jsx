@@ -1,6 +1,7 @@
 import Seo from '../components/Seo';
 import PageHero from '../components/PageHero';
 import ProjectCTA from '../components/ProjectCTA';
+import OperationDiagram from '../components/OperationDiagram';
 import {
   factoryCapabilities,
   factoryDifferentials,
@@ -16,7 +17,7 @@ export default function SoftwareFactoryPage() {
 
       <PageHero
         eyebrow="Fábrica de software"
-        title="Seu sistema, construído por quem também sustenta a operação."
+        title="Seu software, da ideia à operação."
         description={factoryPitch}
         primaryAction={{
           label: 'Solicitar orçamento',
@@ -28,7 +29,9 @@ export default function SoftwareFactoryPage() {
           'Qualidade em cada entrega',
           'Segurança e continuidade',
         ]}
-      />
+      >
+        <div className="factory-visual"><OperationDiagram /></div>
+      </PageHero>
 
       <section className="section">
         <div className="container">

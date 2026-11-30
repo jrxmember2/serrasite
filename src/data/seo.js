@@ -35,7 +35,7 @@ export const seoByPath = {
   '/ancora': {
     title: 'ÂncoraHUB, o ecossistema de software da Serratech',
     description:
-      'Conheça o ÂncoraHUB: SindÂncora para a operação condominial e ÂncoraSign para documentos que precisam chegar ao fim. Tecnologia desenvolvida e mantida pela Serratech.',
+      'Conheça o ÂncoraHUB: SindÂncora para a operação condominial, ÂncoraSign para assinatura eletrônica e ÂncorADV em desenvolvimento para escritórios.',
     keywords:
       'ÂncoraHUB, Serratech, SindÂncora, ÂncoraSign, software para síndicos, assinatura eletrônica',
   },
@@ -52,6 +52,12 @@ export const seoByPath = {
       'O ÂncorADV está em desenvolvimento. A próxima solução do ÂncoraHUB vai ajudar advogados a organizar o trabalho e ganhar tempo para seus clientes.',
     keywords:
       'ÂncorADV, ÂncoraHUB, software para advogados, Serratech, software jurídico',
+  },
+  '/myprocess': {
+    title: 'MyProcess, API de informação processual',
+    description:
+      'Integre consultas processuais por número CNJ e publicações judiciais por OAB ao seu software. Controle acessos, cotas e histórico no portal MyProcess.',
+    keywords: 'MyProcess, API jurídica, consulta processual, publicações judiciais, integração jurídica, Serratech',
   },
   '/app-sindico': {
     title: 'SindÂncora, app e sistema para síndico',
@@ -70,7 +76,7 @@ export const seoByPath = {
   '/portal-cliente': {
     title: 'Acesse seu produto',
     description:
-      'Acesse o ambiente oficial do SindÂncora e encontre o contato de suporte da Serratech. ÂncorADV em breve.',
+      'Acesse o SindÂncora e o ÂncoraSign pelas plataformas oficiais e encontre o contato de suporte da Serratech.',
     keywords:
       'portal do cliente, chamados de TI, suporte técnico corporativo, portal Serratech, app para síndico',
   },
