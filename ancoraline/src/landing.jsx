@@ -169,12 +169,19 @@ function MotionControl() {
   );
 }
 
-function MediaFrame({ slot, className = '', priority = false, children }) {
+function MediaFrame({ slot, className = '', children }) {
   return (
-    <div className={`media-frame ${className}`} data-scroll-frame>
+    <div className={`media-frame ${className}`}>
       <div className="media-surface">
-        <Visual slot={slot} priority={priority} />
-        {children}
+        <div className="media-picture">
+          <Visual slot={slot} />
+          {children}
+        </div>
+        <div className="media-shutters" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
       </div>
       {slot.video && <MotionControl />}
     </div>
@@ -236,14 +243,14 @@ function Concept() {
       className="shell section concept"
       aria-labelledby="concept-title"
     >
-      <div className="concept-copy" data-reveal>
+      <div className="concept-copy">
         <h2 id="concept-title">{concept.title}</h2>
       </div>
-      <div className="concept-description" data-reveal>
+      <div className="concept-description">
         <p className="body-large">{concept.description}</p>
         <p>{concept.resolution}</p>
       </div>
-      <ol className="concept-flow" data-reveal>
+      <ol className="concept-flow">
         {concept.flow.map((item, i) => (
           <li key={item}>
             <small>{String(i + 1).padStart(2, '0')}</small>
@@ -263,7 +270,7 @@ function Showcase() {
       aria-labelledby="showcase-title"
     >
       <div className="shell">
-        <div className="section-intro showcase-intro" data-reveal>
+        <div className="section-intro showcase-intro">
           <div>
             <h2 id="showcase-title">
               {showcase.title[0]} <em>{showcase.title[1]}</em>
@@ -391,7 +398,7 @@ function Packages() {
   return (
     <section className="section" id="pacotes" aria-labelledby="packages-title">
       <div className="shell">
-        <div className="section-intro" data-reveal>
+        <div className="section-intro">
           <div>
             <h2 id="packages-title">{implementation.title}</h2>
           </div>
@@ -402,7 +409,7 @@ function Packages() {
             </a>
           </div>
         </div>
-        <div className="plans" data-reveal>
+        <div className="plans">
           {implementation.packages.map((plan) => (
             <PackageCard key={plan.id} plan={plan} />
           ))}
@@ -424,19 +431,19 @@ function Continuity() {
       aria-labelledby="continuity-title"
     >
       <div className="shell">
-        <div className="section-intro" data-reveal>
+        <div className="section-intro">
           <div>
             <p className="kicker">{continuity.label}</p>
             <h2 id="continuity-title">{continuity.title}</h2>
           </div>
           <p>{continuity.description}</p>
         </div>
-        <ul className="formats" data-reveal>
+        <ul className="formats">
           {continuity.formats.map((format) => (
             <li key={format}>{format}</li>
           ))}
         </ul>
-        <div className="continuity-plans" data-reveal>
+        <div className="continuity-plans">
           {continuity.plans.map((plan) => (
             <article
               className={`continuity-plan${plan.recommended ? ' continuity-recommended' : ''}`}
@@ -470,10 +477,10 @@ function Continuity() {
 function Process() {
   return (
     <section className="shell section process" aria-labelledby="process-title">
-      <div data-reveal>
+      <div>
         <h2 id="process-title">{process.title}</h2>
       </div>
-      <ol className="timeline" data-reveal>
+      <ol className="timeline">
         {process.steps.map(([title, description], i) => (
           <li key={title}>
             <small>{String(i + 1).padStart(2, '0')}</small>
@@ -494,9 +501,7 @@ function FAQ() {
   return (
     <section id="faq" className="section faq" aria-labelledby="faq-title">
       <div className="shell faq-inner">
-        <h2 id="faq-title" data-reveal>
-          {faq.title}
-        </h2>
+        <h2 id="faq-title">{faq.title}</h2>
         <div className="faq-list">
           {faq.items.map(([question, answer]) => (
             <details key={question}>
@@ -549,7 +554,7 @@ function Landing() {
           <div className="closing-media">
             <Visual slot={media.final} />
           </div>
-          <div className="shell closing-inner" data-reveal>
+          <div className="shell closing-inner">
             <h2 id="closing-title">{copy.final.title}</h2>
             <p>{copy.final.description}</p>
             <div className="closing-actions">

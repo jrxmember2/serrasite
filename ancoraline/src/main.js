@@ -10,18 +10,18 @@ const dockActions = [
 const motionControls = document.querySelectorAll('[data-motion-control]');
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 const videos = [...document.querySelectorAll('[data-motion-video]')];
-const frames = [...document.querySelectorAll('[data-scroll-frame]')];
 const chapterLinks = [
   ...document.querySelectorAll('.chapter-dock nav a[href^="#"]'),
 ];
 const chapters = [...new Set(chapterLinks.map((link) => link.hash.slice(1)))]
   .map((id) => document.getElementById(id))
   .reverse();
-const canBendFrame = CSS.supports('clip-path', 'path("M0 0L1 0L1 1Z")');
 const inView = new Set();
 let paused = false;
 let scrollFrame = 0;
 let currentChapter;
+let setLandingMotion;
+let motionLoad;
 
 navigation.addEventListener('click', (event) => {
   if (event.target.closest('a')) navigation.open = false;
@@ -46,42 +46,9 @@ document
   });
 showComparison();
 
-function frameMask(frame, viewport, bleed) {
-  const { top, width, height } = frame;
-  const radius = 8;
-  const edge = Math.min(160, viewport * 0.18);
-  const steps = Math.ceil(height / 18);
-  const fullWidth = Math.round(width + bleed * 2);
-  const inset = (y) => {
-    const distance = Math.min(Math.abs(top + y), Math.abs(viewport - top - y));
-    const proximity = Math.max(0, 1 - distance / edge);
-    const curve = proximity * proximity * (3 - 2 * proximity);
-    return Math.round(bleed * (1 - curve));
-  };
-  const left = (y) => `${inset(y)} ${Math.round(y)}`;
-  const right = (y) => `${fullWidth - inset(y)} ${Math.round(y)}`;
-  const points = Array.from(
-    { length: steps + 1 },
-    (_, step) => radius + ((height - 2 * radius) * step) / steps,
-  );
-  const start = inset(0);
-  const end = inset(height);
-  const bottom = Math.round(height);
-  // The sides expand where the panel crosses the top or bottom of the viewport.
-  return `path("M${start + radius} 0 H${fullWidth - start - radius}
-    Q${fullWidth - start} 0 ${right(radius)}
-    L${points.map(right).join(' ')}
-    Q${fullWidth - end} ${bottom} ${fullWidth - end - radius} ${bottom}
-    H${end + radius} Q${end} ${bottom} ${left(height - radius)}
-    L${points.reverse().map(left).join(' ')}
-    Q${start} 0 ${start + radius} 0 Z")`.replace(/\s+/g, ' ');
-}
-
-function updateScroll() {
+function updateNavigation() {
   scrollFrame = 0;
-  const viewport = document.documentElement.clientHeight;
-  const viewportWidth = document.documentElement.clientWidth;
-  const readingLine = viewport * 0.42;
+  const readingLine = document.documentElement.clientHeight * 0.42;
   const active = chapters.find((chapter) => {
     const { top, bottom } = chapter.getBoundingClientRect();
     return top <= readingLine && bottom > readingLine;
@@ -99,10 +66,6 @@ function updateScroll() {
       right > dockBounds.left
     );
   });
-  const positions =
-    !paused && !motionPreference.matches
-      ? frames.map((frame) => frame.getBoundingClientRect())
-      : [];
   dock.toggleAttribute('data-retracted', dockObstructs);
 
   if (active !== currentChapter) {
@@ -113,50 +76,41 @@ function updateScroll() {
       else link.removeAttribute('aria-current');
     }
   }
-
-  for (const [index, frame] of frames.entries()) {
-    const position = positions[index];
-    if (!position || position.bottom <= 0 || position.top >= viewport) {
-      frame.style.removeProperty('--enter');
-      frame.style.removeProperty('--leave');
-      frame.style.removeProperty('--frame-bleed');
-      frame.style.removeProperty('--frame-mask');
-      continue;
-    }
-    const center = (position.top + position.height / 2) / viewport;
-    // Keep the image flat as it crosses the center. Fold only at the edges.
-    const enter = Math.min(1, Math.max(0, (center - 0.57) / 0.57));
-    const leave = Math.min(1, Math.max(0, (0.43 - center) / 0.57));
-    frame.style.setProperty('--enter', enter.toFixed(3));
-    frame.style.setProperty('--leave', leave.toFixed(3));
-    if (canBendFrame) {
-      const bleed = Math.max(
-        0,
-        Math.min(64, (viewportWidth - position.width) / 2 - 1),
-      );
-      frame.style.setProperty('--frame-bleed', `${bleed}px`);
-      frame.style.setProperty(
-        '--frame-mask',
-        frameMask(position, viewport, bleed),
-      );
-    }
-  }
 }
 
-function scheduleScrollUpdate() {
-  if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateScroll);
+function scheduleNavigation() {
+  if (!scrollFrame)
+    scrollFrame = window.requestAnimationFrame(updateNavigation);
 }
 
-window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
-window.addEventListener('resize', scheduleScrollUpdate);
-window.addEventListener('load', scheduleScrollUpdate, { once: true });
+window.addEventListener('scroll', scheduleNavigation, { passive: true });
+window.addEventListener('resize', scheduleNavigation);
+window.addEventListener('load', scheduleNavigation, { once: true });
 for (const disclosure of document.querySelectorAll(
   '.plan-details, .comparison',
 )) {
-  disclosure.addEventListener('toggle', scheduleScrollUpdate);
+  disclosure.addEventListener('toggle', scheduleNavigation);
 }
-motionPreference.addEventListener('change', scheduleScrollUpdate);
-scheduleScrollUpdate();
+scheduleNavigation();
+
+function syncMotion() {
+  const enabled = !paused && !motionPreference.matches;
+  if (setLandingMotion) {
+    setLandingMotion(enabled);
+  } else if (enabled && !motionLoad) {
+    motionLoad = import('./motion.js')
+      .then(({ createLandingMotion }) => {
+        setLandingMotion = createLandingMotion();
+        syncMotion();
+      })
+      .catch(() => {
+        motionLoad = undefined;
+      });
+  }
+}
+
+motionPreference.addEventListener('change', syncMotion);
+syncMotion();
 
 function updatePlayback() {
   const canPlay = !paused && !motionPreference.matches && !document.hidden;
@@ -203,7 +157,7 @@ if ('IntersectionObserver' in window) {
       button.addEventListener('click', () => {
         paused = !paused;
         updatePlayback();
-        scheduleScrollUpdate();
+        syncMotion();
       });
     }
     motionPreference.addEventListener('change', updatePlayback);
@@ -211,19 +165,4 @@ if ('IntersectionObserver' in window) {
   }
   if (document.readyState === 'complete') observeVideos();
   else window.addEventListener('load', observeVideos, { once: true });
-
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add('revealed');
-        revealObserver.unobserve(entry.target);
-      }
-    },
-    { threshold: 0.06 },
-  );
-
-  for (const element of document.querySelectorAll('[data-reveal]')) {
-    revealObserver.observe(element);
-  }
 }
