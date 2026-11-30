@@ -1,6 +1,13 @@
 export const ancoraLineMedia = {
   // Ícone da aba e dos favoritos.
   icon: '/media/icon.png',
+  // Capa da abertura. Estudo em 3D de uma chapa dobrada sobre concreto azul.
+  cover: {
+    image: '/media/cover.webp',
+    width: 1000,
+    height: 1250,
+    alt: 'Chapa de alumínio dobrada sobre um pedestal azul',
+  },
   // Filme após a abertura tipográfica. Mantenha o poster correspondente ao primeiro frame.
   hero: {
     image: '/media/hero.webp',
@@ -34,6 +41,6 @@ export const ancoraLineMedia = {
   // JPEG 1200×630 para Open Graph e Twitter Card.
   social: {
     image: '/media/share.jpg',
-    alt: 'Âncora Line by Serratech sobre composição metálica escura',
+    alt: 'Âncora Line by Serratech ao lado do estudo em alumínio e azul',
   },
 };

@@ -25,7 +25,28 @@ const whatsapp = (message) =>
   `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(message)}`;
 
 function Arrow({ direction = 'diagonal' }) {
-  return <span aria-hidden="true">{direction === 'down' ? '↓' : '↗'}</span>;
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+    >
+      <path
+        d={
+          direction === 'down'
+            ? 'M8 2.5v10.8m-4.4-4.4L8 13.3l4.4-4.4'
+            : 'M3.3 12.7l9.4-9.4m-7.1 0h7.1v7.1'
+        }
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
 }
 
 function ContactLink({
@@ -52,9 +73,7 @@ function ContactLink({
 function Signature() {
   return (
     <span className="signature">
-      <span className="signature-icon" aria-hidden="true">
-        ∕∕
-      </span>
+      <span className="signature-icon" aria-hidden="true" />
       <span className="signature-copy">
         <b>{copy.brand}</b>
         <small>{copy.endorsement}</small>
@@ -110,6 +129,8 @@ function Visual({ slot, priority = false }) {
       <img
         src={slot.image}
         alt={slot.alt}
+        width={slot.width}
+        height={slot.height}
         loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : undefined}
         decoding="async"
@@ -143,7 +164,7 @@ function MotionControl() {
       data-play-label={ui.play}
       hidden
     >
-      <span aria-hidden="true">Ⅱ</span>
+      <span className="motion-mark" aria-hidden="true" />
     </button>
   );
 }
@@ -165,33 +186,40 @@ function Hero() {
     <>
       <section className="hero" id="inicio" aria-labelledby="hero-title">
         <div className="shell hero-inner">
-          <p className="kicker hero-kicker">{hero.eyebrow}</p>
-          <h1 id="hero-title">
-            {hero.headline[0]} <em>{hero.headline[1]}</em>
-          </h1>
+          <div className="hero-copy">
+            <h1 id="hero-title">
+              {hero.headline[0]} <em>{hero.headline[1]}</em>
+            </h1>
+            <div className="hero-bottom">
+              <p>{hero.description}</p>
+              <div className="hero-actions">
+                <a className="button button-dark" href="#pacotes">
+                  {ui.packages} <Arrow direction="down" />
+                </a>
+                <ContactLink
+                  className="button button-plain"
+                  message={contact.specialist}
+                  label={ui.specialist}
+                />
+              </div>
+              <p className="contact-note">{contact.firstStep}</p>
+            </div>
+          </div>
+          <figure className="hero-cover">
+            <Visual slot={media.cover} priority />
+            <a className="film-link" href="#filme">
+              {ui.viewFilm} <Arrow direction="down" />
+            </a>
+          </figure>
           <ul className="disciplines" aria-label={hero.disciplinesLabel}>
             {hero.disciplines.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
-          <div className="hero-bottom">
-            <p>{hero.description}</p>
-            <div className="hero-actions">
-              <a className="button button-dark" href="#pacotes">
-                {ui.packages} <Arrow direction="down" />
-              </a>
-              <ContactLink
-                className="button button-plain"
-                message={contact.specialist}
-                label={ui.specialist}
-              />
-            </div>
-            <p className="contact-note">{contact.firstStep}</p>
-          </div>
         </div>
       </section>
-      <div className="shell">
-        <MediaFrame slot={media.hero} className="opening-film" priority>
+      <div className="shell film-reel" id="filme">
+        <MediaFrame slot={media.hero} className="opening-film">
           <span className="film-signature" aria-hidden="true">
             {copy.brand}
           </span>
@@ -209,7 +237,6 @@ function Concept() {
       aria-labelledby="concept-title"
     >
       <div className="concept-copy" data-reveal>
-        <p className="kicker">{concept.label}</p>
         <h2 id="concept-title">{concept.title}</h2>
       </div>
       <div className="concept-description" data-reveal>
@@ -238,7 +265,6 @@ function Showcase() {
       <div className="shell">
         <div className="section-intro showcase-intro" data-reveal>
           <div>
-            <p className="kicker">{showcase.label}</p>
             <h2 id="showcase-title">
               {showcase.title[0]} <em>{showcase.title[1]}</em>
             </h2>
@@ -290,8 +316,10 @@ function PackageCard({ plan }) {
         <h3>{plan.name}</h3>
         {plan.recommended && <span className="badge">{ui.recommended}</span>}
       </div>
-      <p className="plan-tagline">{plan.tagline}</p>
-      <p className="plan-audience">{plan.audience}</p>
+      <div className="plan-fit">
+        <p className="plan-tagline">{plan.tagline}</p>
+        <p className="plan-audience">{plan.audience}</p>
+      </div>
       <Price plan={plan} />
       <ContactLink
         className={`button ${plan.recommended ? 'button-accent' : 'button-plain'}`}
@@ -299,13 +327,19 @@ function PackageCard({ plan }) {
         label={ui.packageContact}
         context={name}
       />
-      <ul className="plan-features">
-        {plan.features.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-      {plan.note && <p className="plan-note">{plan.note}</p>}
-      {plan.steps && <p className="plan-note">{plan.steps.join(' → ')}</p>}
+      <details className="plan-details" open={plan.recommended}>
+        <summary>
+          {ui.planContents}
+          <span className="expand-icon" aria-hidden="true" />
+        </summary>
+        <ul className="plan-features">
+          {plan.features.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        {plan.note && <p className="plan-note">{plan.note}</p>}
+        {plan.steps && <p className="plan-note">{plan.steps.join(' → ')}</p>}
+      </details>
     </article>
   );
 }
@@ -359,7 +393,6 @@ function Packages() {
       <div className="shell">
         <div className="section-intro" data-reveal>
           <div>
-            <p className="kicker">{implementation.label}</p>
             <h2 id="packages-title">{implementation.title}</h2>
           </div>
           <div>
@@ -438,7 +471,6 @@ function Process() {
   return (
     <section className="shell section process" aria-labelledby="process-title">
       <div data-reveal>
-        <p className="kicker">{process.label}</p>
         <h2 id="process-title">{process.title}</h2>
       </div>
       <ol className="timeline" data-reveal>
@@ -544,7 +576,7 @@ export function renderHead() {
     <>
       <title>{copy.seo.title}</title>
       <meta name="description" content={copy.seo.description} />
-      <meta name="theme-color" content="#f8f8f2" />
+      <meta name="theme-color" content="#f4f5f8" />
       <link rel="icon" type="image/png" href={media.icon} />
       <link rel="canonical" href={`${copy.url}/`} />
       <meta property="og:type" content="website" />
