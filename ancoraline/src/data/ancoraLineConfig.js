@@ -37,6 +37,8 @@ export const ancoraLineConfig = {
     specialist: 'Falar com especialista',
     packages: 'Ver pacotes',
     compare: 'Comparar pacotes',
+    viewFilm: 'Ver o filme',
+    planContents: 'O que está incluído',
     packageContact: 'Conversar sobre o pacote',
     continuityContact: 'Consultar plano de conteúdo',
     payment: 'ou 6x de',
@@ -51,7 +53,6 @@ export const ancoraLineConfig = {
     back: 'Voltar ao site da Serratech',
   },
   hero: {
-    eyebrow: 'Marca e presença digital',
     headline: [
       'Sua empresa já é profissional.',
       'Sua presença digital também precisa ser.',
@@ -62,7 +63,6 @@ export const ancoraLineConfig = {
     disciplines: ['Identidade', 'Web', 'Canais', 'Automação', 'Conteúdo'],
   },
   concept: {
-    label: 'O conceito',
     title: 'Seu negócio cresceu. O site ficou para depois.',
     description:
       'Talvez a marca ainda seja a do começo, o Instagram tenha sido montado aos poucos e as mensagens do WhatsApp fiquem com quem estiver disponível para responder.',
@@ -75,7 +75,6 @@ export const ancoraLineConfig = {
     ],
   },
   showcase: {
-    label: 'Showcase',
     title: ['Veja o que entra', 'em um projeto.'],
     description:
       'Os três primeiros exemplos são do Estúdio Linha, um projeto fictício. O último mostra o painel do SindÂncora, sistema da Serratech.',
@@ -107,7 +106,6 @@ export const ancoraLineConfig = {
     ],
   },
   implementation: {
-    label: 'Implantação',
     title: 'Qual pacote serve para a sua empresa?',
     description:
       'Veja o que muda de um pacote para outro. Antes de começar, combinamos o que entra no projeto, as etapas e o que você recebe na entrega.',
@@ -264,7 +262,6 @@ export const ancoraLineConfig = {
     ],
   },
   process: {
-    label: 'Como funciona',
     title: 'Quatro etapas até a entrega.',
     steps: [
       [

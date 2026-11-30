@@ -4,7 +4,9 @@ const navigation = document.querySelector('.navigation');
 const dock = document.querySelector('.chapter-dock');
 const comparison = document.querySelector('.comparison');
 const comparisonTable = comparison.querySelector('.table-scroll');
-const packageActions = [...document.querySelectorAll('.plans .plan > .button')];
+const dockActions = [
+  ...document.querySelectorAll('.plans, .film-link, .closing-actions a'),
+];
 const motionControls = document.querySelectorAll('[data-motion-control]');
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 const videos = [...document.querySelectorAll('[data-motion-video]')];
@@ -46,7 +48,7 @@ showComparison();
 
 function frameMask(frame, viewport, bleed) {
   const { top, width, height } = frame;
-  const radius = 15;
+  const radius = 8;
   const edge = Math.min(160, viewport * 0.18);
   const steps = Math.ceil(height / 18);
   const fullWidth = Math.round(width + bleed * 2);
@@ -86,8 +88,8 @@ function updateScroll() {
   })?.id;
   const dockBounds = dock.getBoundingClientRect();
   const targets = comparison.open
-    ? [...packageActions, comparisonTable]
-    : packageActions;
+    ? [...dockActions, comparisonTable]
+    : dockActions;
   const dockObstructs = targets.some((target) => {
     const { top, bottom, left, right } = target.getBoundingClientRect();
     return (
@@ -148,7 +150,11 @@ function scheduleScrollUpdate() {
 window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
 window.addEventListener('resize', scheduleScrollUpdate);
 window.addEventListener('load', scheduleScrollUpdate, { once: true });
-comparison.addEventListener('toggle', scheduleScrollUpdate);
+for (const disclosure of document.querySelectorAll(
+  '.plan-details, .comparison',
+)) {
+  disclosure.addEventListener('toggle', scheduleScrollUpdate);
+}
 motionPreference.addEventListener('change', scheduleScrollUpdate);
 scheduleScrollUpdate();
 
@@ -168,7 +174,7 @@ function updatePlayback() {
     const label = paused ? button.dataset.playLabel : button.dataset.pauseLabel;
     button.setAttribute('aria-label', label);
     button.title = label;
-    button.firstElementChild.textContent = paused ? '▶' : 'Ⅱ';
+    button.toggleAttribute('data-paused', paused);
   }
 }
 
