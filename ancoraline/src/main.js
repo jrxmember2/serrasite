@@ -1,7 +1,10 @@
 import './styles.css';
 
 const navigation = document.querySelector('.navigation');
+const dock = document.querySelector('.chapter-dock');
 const comparison = document.querySelector('.comparison');
+const comparisonTable = comparison.querySelector('.table-scroll');
+const packageActions = [...document.querySelectorAll('.plans .plan > .button')];
 const motionControls = document.querySelectorAll('[data-motion-control]');
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 const videos = [...document.querySelectorAll('[data-motion-video]')];
@@ -76,13 +79,29 @@ function updateScroll() {
   scrollFrame = 0;
   const viewport = document.documentElement.clientHeight;
   const viewportWidth = document.documentElement.clientWidth;
-  const active = chapters.find(
-    (chapter) => chapter.getBoundingClientRect().top <= viewport * 0.42,
-  )?.id;
+  const readingLine = viewport * 0.42;
+  const active = chapters.find((chapter) => {
+    const { top, bottom } = chapter.getBoundingClientRect();
+    return top <= readingLine && bottom > readingLine;
+  })?.id;
+  const dockBounds = dock.getBoundingClientRect();
+  const targets = comparison.open
+    ? [...packageActions, comparisonTable]
+    : packageActions;
+  const dockObstructs = targets.some((target) => {
+    const { top, bottom, left, right } = target.getBoundingClientRect();
+    return (
+      top < dockBounds.bottom + 8 &&
+      bottom > dockBounds.top - 8 &&
+      left < dockBounds.right &&
+      right > dockBounds.left
+    );
+  });
   const positions =
     !paused && !motionPreference.matches
       ? frames.map((frame) => frame.getBoundingClientRect())
       : [];
+  dock.toggleAttribute('data-retracted', dockObstructs);
 
   if (active !== currentChapter) {
     currentChapter = active;
@@ -129,6 +148,7 @@ function scheduleScrollUpdate() {
 window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
 window.addEventListener('resize', scheduleScrollUpdate);
 window.addEventListener('load', scheduleScrollUpdate, { once: true });
+comparison.addEventListener('toggle', scheduleScrollUpdate);
 motionPreference.addEventListener('change', scheduleScrollUpdate);
 scheduleScrollUpdate();
 

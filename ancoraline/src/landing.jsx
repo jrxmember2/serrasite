@@ -38,9 +38,13 @@ function ContactLink({
     <a
       className={className}
       href={whatsapp(message)}
-      aria-label={context ? `${label} — ${context}` : undefined}
+      aria-label={[label, contact.channel, context].filter(Boolean).join(' — ')}
     >
-      {label} <Arrow />
+      <span className="contact-label">
+        {label}
+        <small>{contact.channel}</small>
+      </span>
+      <Arrow />
     </a>
   );
 }
@@ -182,6 +186,7 @@ function Hero() {
                 label={ui.specialist}
               />
             </div>
+            <p className="contact-note">{contact.firstStep}</p>
           </div>
         </div>
       </section>
@@ -314,6 +319,7 @@ function Comparison() {
         <span className="expand-icon" aria-hidden="true" />
       </summary>
       <p>{comparison.summary(money(standard.price - entry.price))}</p>
+      <p className="comparison-hint">{ui.compareSwipe}</p>
       <div
         className="table-scroll"
         role="region"
@@ -368,6 +374,9 @@ function Packages() {
             <PackageCard key={plan.id} plan={plan} />
           ))}
         </div>
+        <a className="text-link package-email" href={`mailto:${contact.email}`}>
+          {contact.emailLabel}
+        </a>
         <Comparison />
       </div>
     </section>
@@ -511,7 +520,12 @@ function Landing() {
           <div className="shell closing-inner" data-reveal>
             <h2 id="closing-title">{copy.final.title}</h2>
             <p>{copy.final.description}</p>
-            <ContactLink />
+            <div className="closing-actions">
+              <ContactLink />
+              <a className="text-link" href={`mailto:${contact.email}`}>
+                {contact.emailLabel}
+              </a>
+            </div>
           </div>
         </section>
       </main>

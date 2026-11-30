@@ -5,6 +5,11 @@ export const ancoraLineConfig = {
   company: { url: 'https://serratech.tec.br/' },
   contact: {
     whatsappNumber: '5527997232877',
+    channel: 'WhatsApp',
+    email: 'contato@serratech.tec.br',
+    emailLabel: 'Prefiro falar por e-mail',
+    firstStep:
+      'Conte o que sua empresa já tem e o que quer melhorar. A Serratech ajuda a identificar por onde começar.',
     diagnosis:
       'Olá! Tenho interesse no Âncora Line da Serratech e gostaria de solicitar um diagnóstico para minha presença digital.',
     specialist:
@@ -40,6 +45,7 @@ export const ancoraLineConfig = {
     month: '/mês',
     recommended: 'Recomendado',
     compareFeature: 'Entrega',
+    compareSwipe: 'Deslize a tabela para ver os quatro pacotes.',
     pause: 'Pausar movimento',
     play: 'Retomar movimento',
     footer: 'Uma solução da Serratech.',
@@ -73,31 +79,31 @@ export const ancoraLineConfig = {
     label: 'Showcase',
     title: ['Não entregamos peças.', 'Construímos presença.'],
     description:
-      'Quatro camadas do mesmo projeto. Os exemplos ilustram como marca, site, atendimento e dados podem trabalhar juntos.',
+      'Três estudos ilustrativos do Estúdio Linha e uma tela do SindÂncora, produto da Serratech, mostram como marca, site, atendimento e dados se conectam.',
     items: [
       {
         id: 'identity',
         title: 'Identidade & posicionamento',
         description:
-          'Uma linguagem visual e uma proposta de valor reconhecíveis em cada ponto de contato.',
+          'Para um estúdio de arquitetura ser reconhecível em materiais diferentes, o estudo combina uma tipografia marcante com uma paleta curta. A identidade aparece no guia visual, no cartão e nas aplicações.',
       },
       {
         id: 'web',
         title: 'Sites & landing pages',
         description:
-          'Páginas que apresentam sua oferta com clareza e orientam o visitante até o próximo passo.',
+          'Quem chega ao site precisa entender rapidamente o que o estúdio faz. A página abre com a proposta, dá espaço aos projetos e mantém o contato acessível no desktop e no celular.',
       },
       {
         id: 'channels',
         title: 'Canais & pré-atendimento',
         description:
-          'Perfis alinhados e um fluxo no WhatsApp que direciona a conversa desde a primeira mensagem.',
+          'Consultas chegam de canais diferentes. O perfil apresenta o trabalho do estúdio, e a conversa começa com opções para identificar o tipo de projeto antes do atendimento.',
       },
       {
         id: 'data',
         title: 'Dados, SEO local & continuidade',
         description:
-          'Visibilidade nas buscas locais e uma base para acompanhar o desempenho da presença digital.',
+          'Quando os indicadores se espalham, fica difícil acompanhar o que mudou. O painel do SindÂncora exemplifica como reunir informações em uma tela. Em um projeto Âncora Line, essa organização se aplica aos indicadores do site e dos canais.',
       },
     ],
   },
