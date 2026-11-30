@@ -3,6 +3,7 @@ node_modules
 .tmp-reference-vands.html
 dist
 dist-ssr
+dist-ancoraline
 .env
 .env.local
 .DS_Store

@@ -1,5 +1,6 @@
 node_modules
 dist
+dist-ancoraline
 .git
 .gitignore
 README.md
