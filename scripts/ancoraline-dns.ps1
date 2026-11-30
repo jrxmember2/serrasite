@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [string] $ZoneId = $env:CLOUDFLARE_ZONE_ID,
     [switch] $DnsOnly

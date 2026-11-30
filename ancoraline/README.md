@@ -16,7 +16,9 @@ npm run build:ancoraline
 
 ## Coolify
 
-Crie uma aplicação dedicada no projeto `Sites`, ambiente `production`, no servidor Leaseweb. Use o repositório `jrxmember2/serrasite`, raiz `/`, build pack Dockerfile, arquivo `/ancoraline/Dockerfile`, porta interna `80` e domínio `https://ancoraline.ancorahub.com.br`. O Traefik do Coolify termina o TLS e encaminha apenas esse hostname para o novo contêiner. O Dockerfile do site principal continua em `/Dockerfile`.
+A aplicação `ancoraline` está no projeto `Sites`, ambiente `production`, no servidor Leaseweb. Usa o repositório `jrxmember2/serrasite`, raiz `/`, build pack Dockerfile, arquivo `/ancoraline/Dockerfile`, porta interna `80` e domínio `https://ancoraline.ancorahub.com.br`. O Traefik do Coolify termina o TLS e encaminha esse hostname para o novo contêiner. O Dockerfile do site principal fica em `/Dockerfile`.
+
+A ativação inicial usa a branch `feat/ancora-line`. Após o merge, configure a aplicação para acompanhar `main` antes de excluir a branch de lançamento.
 
 ## Cloudflare
 
