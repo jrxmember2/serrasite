@@ -9,19 +9,18 @@ export const ancoraLineConfig = {
     email: 'contato@serratech.tec.br',
     emailLabel: 'Prefiro falar por e-mail',
     firstStep:
-      'Conte o que sua empresa já tem e o que quer melhorar. A Serratech ajuda a identificar por onde começar.',
+      'Na primeira conversa, conta pra gente o que você já tem e o que precisa melhorar.',
     diagnosis:
-      'Olá! Tenho interesse no Âncora Line da Serratech e gostaria de solicitar um diagnóstico para minha presença digital.',
+      'Oi! Quero conversar sobre um diagnóstico do Âncora Line para minha empresa.',
     specialist:
-      'Olá! Gostaria de conversar com um especialista da Serratech sobre o Âncora Line.',
+      'Oi! Queria entender como o Âncora Line pode ajudar minha empresa.',
     packageMessage: (name) =>
-      `Olá! Tenho interesse no ${name} da Serratech e gostaria de conversar sobre o escopo e o próximo passo.`,
+      `Oi! Tenho interesse no ${name}. Podemos conversar sobre o que está incluído?`,
   },
   seo: {
-    title:
-      'Âncora Line by Serratech | Presença digital à altura da sua empresa',
+    title: 'Âncora Line by Serratech | Marca, site e atendimento digital',
     description:
-      'Posicionamento, identidade visual, sites e canais digitais em um projeto da Serratech. Compare os pacotes do Âncora Line e solicite um diagnóstico.',
+      'A Serratech cuida da identidade visual, do site e dos canais de atendimento da sua empresa. Veja o que cada pacote do Âncora Line inclui.',
   },
   nav: [
     ['conceito', 'O conceito'],
@@ -48,27 +47,27 @@ export const ancoraLineConfig = {
     compareSwipe: 'Deslize a tabela para ver os quatro pacotes.',
     pause: 'Pausar movimento',
     play: 'Retomar movimento',
-    footer: 'Uma solução da Serratech.',
+    footer: 'Um produto da Serratech.',
     back: 'Voltar ao site da Serratech',
   },
   hero: {
-    eyebrow: 'Estruturação de presença digital',
+    eyebrow: 'Marca e presença digital',
     headline: [
       'Sua empresa já é profissional.',
       'Sua presença digital também precisa ser.',
     ],
     description:
-      'Posicionamento, identidade e estrutura digital no mesmo lugar — para marcas que querem ser percebidas no mesmo nível em que já entregam.',
+      'Ajudamos você a definir como apresentar seu negócio. No mesmo projeto, podemos cuidar da marca, do site e dos canais que você usa para atender.',
     disciplinesLabel: 'Frentes do Âncora Line',
     disciplines: ['Identidade', 'Web', 'Canais', 'Automação', 'Conteúdo'],
   },
   concept: {
     label: 'O conceito',
-    title: 'À altura do que você já entrega.',
+    title: 'Seu negócio cresceu. O site ficou para depois.',
     description:
-      'Sua empresa ganhou experiência. Sua presença digital ficou espalhada entre uma marca feita às pressas, um Instagram sem direção, um WhatsApp que depende de improviso e um site que já não acompanha o negócio.',
+      'Talvez a marca ainda seja a do começo, o Instagram tenha sido montado aos poucos e as mensagens do WhatsApp fiquem com quem estiver disponível para responder.',
     resolution:
-      'O Âncora Line reúne posicionamento, identidade e estrutura digital para aproximar o que sua empresa é de como o mercado a percebe.',
+      'Com o Âncora Line, a gente organiza o que o cliente encontra quando procura pela sua empresa. A marca, o site e o atendimento passam a refletir o negócio de hoje.',
     flow: [
       'O que sua empresa é',
       'Como ela se apresenta',
@@ -77,56 +76,56 @@ export const ancoraLineConfig = {
   },
   showcase: {
     label: 'Showcase',
-    title: ['Não entregamos peças.', 'Construímos presença.'],
+    title: ['Veja o que entra', 'em um projeto.'],
     description:
-      'Três estudos ilustrativos do Estúdio Linha e uma tela do SindÂncora, produto da Serratech, mostram como marca, site, atendimento e dados se conectam.',
+      'Os três primeiros exemplos são do Estúdio Linha, um projeto fictício. O último mostra o painel do SindÂncora, sistema da Serratech.',
     items: [
       {
         id: 'identity',
         title: 'Identidade & posicionamento',
         description:
-          'Para um estúdio de arquitetura ser reconhecível em materiais diferentes, o estudo combina uma tipografia marcante com uma paleta curta. A identidade aparece no guia visual, no cartão e nas aplicações.',
+          'Com as mesmas fontes e cores no guia, no cartão e nas outras peças, a marca do Estúdio Linha fica fácil de reconhecer em materiais diferentes.',
       },
       {
         id: 'web',
         title: 'Sites & landing pages',
         description:
-          'Quem chega ao site precisa entender rapidamente o que o estúdio faz. A página abre com a proposta, dá espaço aos projetos e mantém o contato acessível no desktop e no celular.',
+          'Na primeira tela, o visitante já entende o que o estúdio faz. Dá para conhecer os projetos e encontrar o contato tanto no computador quanto no celular.',
       },
       {
         id: 'channels',
         title: 'Canais & pré-atendimento',
         description:
-          'Consultas chegam de canais diferentes. O perfil apresenta o trabalho do estúdio, e a conversa começa com opções para identificar o tipo de projeto antes do atendimento.',
+          'O perfil mostra o trabalho do estúdio. No WhatsApp, a pessoa escolhe o tipo de projeto logo na primeira conversa, para a equipe já saber como atender.',
       },
       {
         id: 'data',
         title: 'Dados, SEO local & continuidade',
         description:
-          'Quando os indicadores se espalham, fica difícil acompanhar o que mudou. O painel do SindÂncora exemplifica como reunir informações em uma tela. Em um projeto Âncora Line, essa organização se aplica aos indicadores do site e dos canais.',
+          'O painel do SindÂncora reúne informações que a equipe precisa acompanhar. Num projeto do Âncora Line, seguimos a mesma ideia com os dados do site e dos canais.',
       },
     ],
   },
   implementation: {
     label: 'Implantação',
-    title: 'Escolha o que sua empresa precisa estruturar.',
+    title: 'Qual pacote serve para a sua empresa?',
     description:
-      'Um projeto com escopo, etapas e entrega definidos. Cada pacote amplia a estrutura que sua empresa pode colocar em operação.',
+      'Veja o que muda de um pacote para outro. Antes de começar, combinamos o que entra no projeto, as etapas e o que você recebe na entrega.',
     packages: [
       {
         id: 'essencial',
         name: 'Essencial',
         tagline: 'Organize a casa.',
         audience:
-          'Para quem precisa organizar os canais usando a marca que já tem.',
+          'Use a marca que você já tem para arrumar os canais da empresa.',
         price: 890,
         installment: 148.33,
-        note: 'Criação de logomarca e site estão disponíveis a partir do Profissional.',
+        note: 'O Profissional é o primeiro pacote com criação de logo e site.',
         features: [
           'Diagnóstico rápido',
-          'Instagram organizado (bio, foto e estrutura)',
+          'Organização do Instagram, com bio, foto e estrutura do perfil',
           'Perfil e capa no LinkedIn',
-          'WhatsApp Business estruturado',
+          'Configuração do WhatsApp Business',
           'Google Perfil da Empresa',
           'E-mail profissional e assinatura',
           '3 templates básicos com a marca atual',
@@ -135,9 +134,9 @@ export const ancoraLineConfig = {
       {
         id: 'profissional',
         name: 'Profissional',
-        tagline: 'Profissionalize marca e site.',
+        tagline: 'Marca e site no mesmo pacote.',
         audience:
-          'Para empresas que já atuam no mercado e precisam profissionalizar marca, canais e site.',
+          'Para quem já atende clientes e quer atualizar a marca, organizar os canais e ter um site.',
         price: 1490,
         installment: 248.33,
         recommended: true,
@@ -154,27 +153,27 @@ export const ancoraLineConfig = {
       {
         id: 'estrategico',
         name: 'Estratégico',
-        tagline: 'Prepare captação e tecnologia.',
+        tagline: 'Mais páginas e opções de atendimento.',
         audience:
-          'Para negócios que querem transformar a presença digital em um ativo de captação e autoridade.',
+          'Para empresas que querem receber mais consultas pelo site e entender de onde vêm os contatos.',
         price: 2690,
         installment: 448.33,
         features: [
           'Tudo do Profissional',
-          'Site multipáginas e 1 landing page de alta conversão',
+          'Site com várias páginas e 1 landing page pensada para captar contatos',
           'Pré-atendimento no WhatsApp com triagem ou agendamento integrado',
           'GA4, Meta Pixel, Search Console e SEO local avançado',
           'Apresentação comercial em PDF interativo',
           'Manual simplificado de marca e narrativa comercial',
-          'Calendário de 30 dias, templates para Instagram e LinkedIn e alinhamento dos perfis dos sócios',
+          'Calendário de 30 dias, templates para Instagram e LinkedIn e ajustes nos perfis dos sócios',
         ],
       },
       {
         id: 'custom',
         name: 'Custom',
-        tagline: 'Desenhe um projeto sob medida.',
+        tagline: 'Projeto sob medida.',
         audience:
-          'Para organizações com múltiplas marcas ou unidades e operações com requisitos próprios.',
+          'Para quem cuida de várias marcas ou unidades ou precisa de um portal ou integração sob medida.',
         price: 3990,
         startingAt: true,
         features: [
@@ -185,12 +184,7 @@ export const ancoraLineConfig = {
           'Integrações CRM e ERP',
           'Desenvolvimento sob medida',
         ],
-        steps: [
-          'Diagnóstico',
-          'Escopo',
-          'Cronograma',
-          'Proposta personalizada',
-        ],
+        steps: ['Diagnóstico', 'Escopo', 'Cronograma', 'Proposta sob medida'],
       },
     ],
   },
@@ -198,8 +192,8 @@ export const ancoraLineConfig = {
     id: 'comparativo',
     title: 'Compare as entregas',
     summary: (upgrade) =>
-      `Por mais ${upgrade}, o Profissional acrescenta identidade visual e site institucional. O Estratégico amplia a estrutura com landing page, triagem e dados.`,
-    custom: 'Sob escopo',
+      `O Profissional custa ${upgrade} a mais que o Essencial e inclui identidade visual e site institucional. O Estratégico inclui também uma landing page, triagem no WhatsApp e ferramentas para acompanhar os dados do site.`,
+    custom: 'A definir na proposta',
     rows: [
       ['Diagnóstico e canais', 'Incluídos', 'Incluídos', 'Incluídos'],
       [
@@ -208,8 +202,13 @@ export const ancoraLineConfig = {
         'Criação ou redesign',
         'Identidade e manual',
       ],
-      ['Site institucional', '—', 'One-page de até 5 seções', 'Multipáginas'],
-      ['Landing page', '—', '—', '1 landing page'],
+      [
+        'Site institucional',
+        'Fora do pacote',
+        'One-page de até 5 seções',
+        'Multipáginas',
+      ],
+      ['Landing page', 'Fora do pacote', 'Fora do pacote', '1 landing page'],
       [
         'Atendimento',
         'WhatsApp Business',
@@ -234,7 +233,7 @@ export const ancoraLineConfig = {
     label: 'Continuidade opcional',
     title: 'Âncora Line Conteúdo',
     description:
-      'A estrutura é sua. Você pode assumir a comunicação internamente ou contratar a Serratech para manter a marca ativa com conteúdo alinhado ao posicionamento. A recorrência é 100% opcional.',
+      'Depois da entrega, sua equipe pode cuidar do conteúdo. Se preferir, a Serratech pode produzir as publicações no estilo da sua marca, com um plano mensal opcional.',
     formats: [
       'Post estático',
       'Carrossel',
@@ -266,65 +265,65 @@ export const ancoraLineConfig = {
   },
   process: {
     label: 'Como funciona',
-    title: 'Do diagnóstico à ativação.',
+    title: 'Quatro etapas até a entrega.',
     steps: [
       [
         'Diagnóstico',
-        'Mapeamos o negócio, o público, a estrutura atual e as prioridades do projeto.',
+        'Conversamos sobre o seu negócio, quem compra de você, o que já existe e o que precisa mudar primeiro.',
       ],
       [
         'Estratégia & identidade',
-        'Definimos posicionamento e direção visual conforme o escopo contratado.',
+        'Definimos como apresentar seu negócio e como a marca vai aparecer, de acordo com o pacote.',
       ],
       [
         'Construção digital',
-        'Organizamos canais e implantamos as páginas, fluxos e integrações previstos.',
+        'Organizamos os canais e colocamos no ar as páginas, os fluxos de atendimento e as integrações do projeto.',
       ],
       [
         'Entrega & ativação',
-        'Validamos a estrutura e entregamos os acessos e orientações para operar.',
+        'Conferimos o que foi feito e passamos os acessos e as instruções para sua equipe tocar o dia a dia.',
       ],
     ],
     scopeTitle: 'Serviços e custos à parte',
     scope:
-      'Quando necessários, domínio, hospedagem, licenças de terceiros, tráfego pago e verba de mídia, fotografia ou captação presencial, impressão gráfica, registro de marca e integrações fora do escopo são contratados à parte.',
+      'Se o projeto precisar, você contrata à parte domínio, hospedagem, licenças de terceiros, gestão de tráfego pago, verba de mídia, fotografia ou captação presencial, impressão, registro de marca e integrações que não estiverem no pacote.',
   },
   faq: {
     title: 'Perguntas frequentes',
     items: [
       [
         'Sou obrigado a pagar mensalidade?',
-        'A implantação é um projeto com entrega definida. Você pode cuidar da comunicação internamente ou contratar o Âncora Line Conteúdo de forma opcional.',
+        'A implantação tem preço de projeto. Depois da entrega, você pode cuidar do conteúdo com sua equipe. O Âncora Line Conteúdo é mensal e opcional.',
       ],
       [
         'Já tenho logo. Qual pacote escolho?',
-        'O Essencial organiza os canais com sua marca atual. Se também precisa de um site ou de uma atualização na identidade, considere o Profissional.',
+        'Se a ideia é arrumar os canais e continuar com sua marca, o Essencial resolve. O Profissional inclui site e criação ou atualização da identidade visual.',
       ],
       [
         'Em quanto tempo fica pronto?',
-        'O cronograma é definido após o diagnóstico, de acordo com o escopo, a disponibilidade dos materiais e as etapas de aprovação.',
+        'Combinamos o prazo depois do diagnóstico. Ele depende do que entra no projeto, de quando recebemos os materiais e de como serão as aprovações.',
       ],
       [
         'Vocês cuidam de tráfego pago ou gravação?',
-        'A base técnica de mensuração integra o Estratégico. Gestão de tráfego, verba de mídia e captação presencial são contratadas à parte quando necessárias.',
+        'No Estratégico, configuramos as ferramentas para acompanhar os resultados. Se precisar de gestão de anúncios, verba para mídia ou captação presencial, você contrata esses itens à parte.',
       ],
       [
         'Posso começar no Profissional e evoluir depois?',
-        'Sim. A estrutura já implantada serve de base para incluir páginas, automações ou conteúdo em um novo escopo.',
+        'Sim. A gente aproveita o que já fez para incluir páginas, automações ou conteúdo em um novo projeto.',
       ],
       [
         'Como funciona o pagamento?',
-        'Essencial, Profissional e Estratégico têm um valor de implantação e opção em 6 parcelas. No Custom, o investimento final é definido na proposta personalizada.',
+        'Essencial, Profissional e Estratégico têm preço de projeto, com opção de pagamento em 6 parcelas. Para o Custom, o valor final vem na proposta sob medida.',
       ],
       [
         'Com quem ficam o site e os acessos?',
-        'Na entrega, você recebe os acessos e a orientação necessária para operar os canais e a estrutura implantada.',
+        'Os acessos ficam com você. Na entrega, mostramos como cuidar do site e dos canais incluídos no pacote.',
       ],
     ],
   },
   final: {
-    title: 'Sua presença digital pode acompanhar o nível do seu trabalho.',
+    title: 'O que vale arrumar primeiro?',
     description:
-      'Conte como sua empresa se apresenta hoje. Vamos identificar o que vale estruturar primeiro.',
+      'Mostre como sua empresa aparece hoje e conte onde estão as dificuldades. A gente começa por aí.',
   },
 };
