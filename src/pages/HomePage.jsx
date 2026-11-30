@@ -142,6 +142,32 @@ export default function HomePage() {
         </div>
       </section>
       <ProductShowcase />
+      <section className="section ancora-line-feature" aria-labelledby="ancora-line-title">
+        <div className="container">
+          <div className="ancora-line-panel">
+            <div>
+              <span className="eyebrow" data-anim="rise">Produto Serratech</span>
+              <h2 id="ancora-line-title" data-anim="lines">Âncora Line</h2>
+            </div>
+            <div className="ancora-line-summary" data-anim="rise">
+              <p className="lead">
+                Posicionamento, identidade visual, canais e estrutura web no mesmo
+                lugar para empresas que já entregam em alto nível e precisam se
+                apresentar à altura no digital.
+              </p>
+              <ul aria-label="Pilares do Âncora Line">
+                <li>Posicionamento &amp; Marca</li>
+                <li>Site &amp; Landing Pages</li>
+                <li>Canais &amp; Pré-atendimento</li>
+                <li>Continuidade Opcional</li>
+              </ul>
+              <a className="btn" href="https://ancoraline.ancorahub.com.br">
+                Saiba mais <Icon name="arrow" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
       <section className="section services-section" id="o-que-fazemos">
         <div className="container">
           <div className="section-head">

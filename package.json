@@ -8,6 +8,9 @@
     "build": "npm run build:client && npm run build:ssr && node scripts/prerender.mjs",
     "build:client": "vite build",
     "build:ssr": "vite build --ssr src/entry-server.jsx --outDir dist-ssr",
+    "dev:ancoraline": "vite --config vite.ancoraline.config.js",
+    "build:ancoraline": "vite build --config vite.ancoraline.config.js",
+    "preview:ancoraline": "vite preview --config vite.ancoraline.config.js",
     "preview": "vite preview --host 0.0.0.0 --port 4173"
   },
   "dependencies": {

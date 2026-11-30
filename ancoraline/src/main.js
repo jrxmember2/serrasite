@@ -1,0 +1,107 @@
+import './styles.css';
+
+const header = document.querySelector('.header');
+const navigation = document.querySelector('.navigation');
+const comparison = document.querySelector('.comparison');
+const motionControls = document.querySelectorAll('[data-motion-control]');
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const videos = [...document.querySelectorAll('[data-motion-video]')];
+const inView = new Set();
+let paused = false;
+
+navigation.addEventListener('click', (event) => {
+  if (event.target.closest('a')) navigation.open = false;
+});
+
+navigation.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && navigation.open) {
+    navigation.open = false;
+    navigation.querySelector('summary').focus();
+  }
+});
+
+function showComparison() {
+  if (location.hash === `#${comparison.id}`) comparison.open = true;
+}
+
+window.addEventListener('hashchange', showComparison);
+document
+  .querySelector(`a[href="#${comparison.id}"]`)
+  .addEventListener('click', () => {
+    comparison.open = true;
+  });
+showComparison();
+
+function updatePlayback() {
+  const canPlay = !paused && !motionPreference.matches && !document.hidden;
+  for (const video of videos) {
+    if (canPlay && inView.has(video)) {
+      if (!video.src) video.src = video.dataset.motionVideo;
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }
+
+  for (const button of motionControls) {
+    button.hidden = motionPreference.matches;
+    const label = paused ? button.dataset.playLabel : button.dataset.pauseLabel;
+    button.setAttribute('aria-label', label);
+    button.title = label;
+    button.firstElementChild.textContent = paused ? '▶' : 'Ⅱ';
+  }
+}
+
+for (const video of videos) {
+  video.addEventListener('playing', () => video.classList.add('is-playing'), {
+    once: true,
+  });
+}
+
+if ('IntersectionObserver' in window) {
+  const headerObserver = new IntersectionObserver(([entry]) => {
+    header.classList.toggle('is-scrolled', !entry.isIntersecting);
+  });
+  headerObserver.observe(document.querySelector('.hero-kicker'));
+
+  const videoObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) inView.add(entry.target);
+        else inView.delete(entry.target);
+      }
+      updatePlayback();
+    },
+    { threshold: 0.15 },
+  );
+
+  // The poster loads first. Lower sections only request their video in view.
+  function observeVideos() {
+    for (const video of videos) videoObserver.observe(video);
+    for (const button of motionControls) {
+      button.addEventListener('click', () => {
+        paused = !paused;
+        updatePlayback();
+      });
+    }
+    motionPreference.addEventListener('change', updatePlayback);
+    document.addEventListener('visibilitychange', updatePlayback);
+  }
+  if (document.readyState === 'complete') observeVideos();
+  else window.addEventListener('load', observeVideos, { once: true });
+
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('revealed');
+        revealObserver.unobserve(entry.target);
+      }
+    },
+    { threshold: 0.06 },
+  );
+
+  for (const element of document.querySelectorAll('[data-reveal]')) {
+    revealObserver.observe(element);
+  }
+}
