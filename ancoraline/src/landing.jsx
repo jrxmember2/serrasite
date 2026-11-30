@@ -38,7 +38,7 @@ function ContactLink({
     <a
       className={className}
       href={whatsapp(message)}
-      aria-label={[label, contact.channel, context].filter(Boolean).join(' — ')}
+      aria-label={[label, contact.channel, context].filter(Boolean).join(', ')}
     >
       <span className="contact-label">
         {label}
