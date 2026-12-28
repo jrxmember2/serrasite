@@ -1,0 +1,198 @@
+/* =========================================================================
+   Home em capítulos. A sala fica parada ao fundo; cada seção passa por cima.
+   ========================================================================= */
+.home { --stages: 3.25rem; position: relative; background: var(--color-night); }
+.home > section { position: relative; z-index: 1; }
+.home + .stages + .footer, .footer { position: relative; z-index: 1; }
+
+/* Quadro comum ao render e ao desenho. lvh evita o salto quando a barra do celular recolhe. */
+.scene { position: fixed; top: var(--header); left: 0; width: 100%; height: calc(100lvh - var(--header)); overflow: hidden; }
+.scene-fill { position: absolute; inset: 0; }
+.scene picture { display: contents; }
+.scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.room { z-index: 0; background: var(--color-navy); }
+.room-live { opacity: 0; transition: opacity 0.7s linear; }
+.home[data-live] .room-live { opacity: 1; }
+.home[data-live] .project-drawing { visibility: hidden; }
+
+/* 1. Abertura ------------------------------------------------------------- */
+.opening {
+  min-height: 100svh; display: grid; align-items: end;
+  padding: calc(var(--header) + 3rem) 0 calc(var(--stages) + clamp(2rem, 5vh, 3.5rem));
+  color: var(--color-white);
+  background: linear-gradient(to top, rgb(6 19 41 / 0.9), rgb(6 19 41 / 0.62) 30%, rgb(6 19 41 / 0.12) 62%, transparent 80%);
+}
+.opening h1 {
+  font-size: var(--text-display); line-height: var(--text-display--line-height); letter-spacing: var(--text-display--letter-spacing);
+}
+.opening-lead { max-width: 35rem; margin-top: 1.5rem; font-size: var(--text-lead); line-height: var(--text-lead--line-height); color: #e3eaf4; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.75rem; }
+
+/* 2. Infraestrutura ------------------------------------------------------- */
+.infra {
+  padding: clamp(3rem, 9vh, 6rem) 0 62vh; color: var(--color-white);
+  background: linear-gradient(to bottom, rgb(6 19 41 / 0.9), rgb(6 19 41 / 0.88) 52%, rgb(6 19 41 / 0) 82%);
+}
+.infra-head h2 { font-size: var(--text-title); line-height: var(--text-title--line-height); letter-spacing: var(--text-title--letter-spacing); }
+.infra-head p { max-width: 30rem; margin-top: 1.25rem; color: var(--color-mist); }
+.infra-head .link { margin-top: 1rem; }
+.infra-list > div { padding: 1.375rem 0; border-top: 1px solid rgb(185 200 222 / 0.32); }
+.infra-list > div:last-child { border-bottom: 1px solid rgb(185 200 222 / 0.32); }
+.infra-list dt { font-family: var(--font-title); font-weight: var(--weight-title); font-size: var(--text-sub); line-height: var(--text-sub--line-height); letter-spacing: var(--text-sub--letter-spacing); }
+.infra-list dd { margin-top: 0.375rem; color: var(--color-mist); }
+
+/* 3. Sob medida: desenho técnico e carimbo -------------------------------- */
+.project { clip-path: inset(0); padding: clamp(3rem, 9vh, 6rem) 0 calc(var(--stages) + 2.5rem); color: var(--color-ink); }
+/* Linha de leitura na borda em que o render vira desenho. Na cena ao vivo quem a traça é o shader. */
+.project::after { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: var(--color-teal); }
+.home[data-live] .project::after { visibility: hidden; }
+.project-drawing { z-index: -1; background: var(--color-ice); }
+.project::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, rgb(243 246 248 / 0.94), rgb(243 246 248 / 0.7) 34%, rgb(243 246 248 / 0) 60%); }
+.project-grid { position: relative; display: grid; gap: 3rem; }
+.project-head h2 { max-width: 12ch; font-size: var(--text-title); line-height: var(--text-title--line-height); letter-spacing: var(--text-title--letter-spacing); }
+.project-head p { max-width: 27rem; margin-top: 1.25rem; font-size: var(--text-lead); line-height: var(--text-lead--line-height); }
+/* Carimbo: o quadro de informações que todo desenho técnico carrega no rodapé. */
+.title-block { counter-reset: etapa; display: grid; background: var(--color-ink); gap: 1px; border: 1px solid var(--color-ink); }
+.title-block li { counter-increment: etapa; padding: 1rem 1.125rem 1.125rem; background: var(--color-white); }
+.title-block h3 { display: flex; gap: 0.625rem; font-size: 1.0625rem; line-height: 1.25; letter-spacing: -0.01em; }
+.title-block h3::before { content: counter(etapa); color: var(--color-teal-deep); }
+.title-block p { margin-top: 0.375rem; font-size: var(--text-note); line-height: var(--text-note--line-height); color: var(--color-slate); }
+.title-block-link { display: grid; align-items: center; }
+
+/* 4. ÂncoraHUB ------------------------------------------------------------ */
+.hub { overflow: clip; color: var(--color-ink); background: var(--sky); padding-bottom: calc(var(--stages) + 2.5rem); }
+.hub-head { container-type: inline-size; padding-top: 3.5rem; }
+.hub-word { font-family: var(--font-title); font-weight: var(--weight-title); font-size: 19.1cqw; line-height: 1; letter-spacing: -0.045em; color: var(--color-white); white-space: nowrap; margin-left: -0.012em; }
+.hub-stage { --a: 6; row-gap: 2rem; }
+.hub-map { --s: min(27rem, 100vw + 2rem); position: relative; margin-top: calc(var(--s) * -0.11); }
+.hub-figure { position: relative; width: var(--s); height: calc(var(--s) * 0.9); margin-inline: calc(50% - var(--s) / 2); }
+/* A âncora é maior que a área dela e passaria por cima das abas: só os nós recebem o toque. */
+.hub-mark { width: var(--s); height: var(--s); max-width: none; pointer-events: none; }
+.hub-ring, .hub-hit { position: absolute; left: 0; top: 0; border-radius: 50%; }
+.hub-ring {
+  --d: calc(var(--s) * var(--r) * 2 + 1.25rem);
+  width: var(--d); height: var(--d); border: 2px solid var(--color-ink); pointer-events: none;
+  transform: translate(calc(var(--x) * var(--s) - 50%), calc(var(--y) * var(--s) - 50%));
+  transition: transform 0.55s var(--ease-out-expo), width 0.4s var(--ease-out-expo), height 0.4s var(--ease-out-expo), border-color 0.3s;
+}
+.hub-ring[data-tone='teal'] { border-color: var(--color-teal-deep); }
+.hub-ring[data-tone='terra'] { border-color: var(--color-terra); }
+.hub-hit { width: 3.5rem; height: 3.5rem; margin: -1.75rem 0 0 -1.75rem; transform: translate(calc(var(--x) * var(--s)), calc(var(--y) * var(--s))); cursor: pointer; }
+.hub-tabs { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.hub-tab { min-height: 2.75rem; padding: 0.375rem 0.875rem; border: 1px solid color-mix(in srgb, var(--color-ink) 30%, transparent); border-radius: var(--radius-control); text-align: left; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+.hub-tab b { display: block; font-family: var(--font-title); font-weight: var(--weight-title); font-size: 1rem; line-height: 1.25; letter-spacing: -0.01em; }
+.hub-tab span { display: none; }
+.hub-tab[aria-selected='true'] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-white); }
+
+.hub-panels { display: grid; }
+.hub-panel { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 0.18s linear, visibility 0s 0.18s; }
+.hub-panel .screen { transform: translateY(0.75rem); transition: transform 0.55s var(--ease-out-expo); }
+.hub-panel[data-active] { visibility: visible; opacity: 1; transition: opacity 0.32s linear 0.06s, visibility 0s; }
+.hub-panel[data-active] .screen { transform: none; }
+.hub-copy { display: grid; gap: 0.5rem 1.5rem; margin-top: 1.25rem; }
+.hub-copy :is(h2, h3) { font-size: var(--text-heading); line-height: var(--text-heading--line-height); letter-spacing: var(--text-heading--letter-spacing); }
+.hub-text { max-width: 38rem; }
+.hub-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin-top: 0.75rem; }
+
+/* 5. Prova ---------------------------------------------------------------- */
+.proof { padding-top: var(--section); background: var(--color-white); color: var(--color-ink); }
+.proof-head { --a: 7; row-gap: 1.5rem; }
+.proof-head h2 { font-size: var(--text-title); line-height: var(--text-title--line-height); letter-spacing: var(--text-title--letter-spacing); }
+.proof-head p { max-width: 32rem; font-size: var(--text-lead); line-height: var(--text-lead--line-height); }
+.proof-head .link { margin-top: 0.5rem; }
+/* A tela sobe por trás do próximo capítulo, como uma folha ainda na mesa. */
+.proof-screen { height: min(70vh, 62vw); margin-top: 3rem; border-bottom: 0; border-radius: var(--radius-screen) var(--radius-screen) 0 0; }
+
+/* 6. Contato -------------------------------------------------------------- */
+.engage { padding: clamp(4rem, 2.75rem + 3vw, 5.5rem) 0; background: var(--color-navy); color: var(--color-white); }
+/* A escala se inverte: o título apresenta e as formas de trabalho é que são grandes. */
+.engage-row { display: grid; gap: 0.75rem 2rem; }
+.engage-head { padding-bottom: clamp(1.75rem, 3vw, 2.5rem); }
+.engage-head h2 { max-width: 28rem; font-size: var(--text-heading); line-height: var(--text-heading--line-height); letter-spacing: var(--text-heading--letter-spacing); }
+.engage p, .engage dd { max-width: 30rem; color: var(--color-mist); }
+.engage dl > div { padding: clamp(1.5rem, 2.4vw, 2.125rem) 0; border-top: 1px solid rgb(185 200 222 / 0.32); }
+.engage dt { font-family: var(--font-title); font-weight: var(--weight-title); font-size: var(--text-title); line-height: var(--text-title--line-height); letter-spacing: var(--text-title--letter-spacing); text-wrap: balance; }
+.engage dd span { display: block; color: var(--color-white); }
+.engage-act { align-items: center; justify-items: start; padding-top: clamp(1.75rem, 3vw, 2.5rem); border-top: 1px solid rgb(185 200 222 / 0.32); }
+.engage-act p { display: grid; gap: 0.125rem; }
+.engage-act p span { font-size: var(--text-note); }
+.engage-act .link { justify-self: start; color: var(--color-white); }
+
+/* Barra de estágios ------------------------------------------------------- */
+.stages { --stages: 3.25rem; position: fixed; inset: auto 0 0; z-index: 40; padding-bottom: env(safe-area-inset-bottom); background: var(--color-night); color: var(--color-mist); transition: translate 0.4s var(--ease-out-expo), visibility 0s; }
+.stages[data-hidden] { translate: 0 101%; visibility: hidden; transition: translate 0.3s, visibility 0s 0.3s; }
+.stages ol { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: clamp(0.5rem, 2vw, 1.5rem); }
+.stage { --p: 0; position: relative; display: flex; align-items: center; min-height: var(--stages); font-size: var(--text-note); line-height: 1.2; transition: color 0.2s; }
+.stage::before, .stage::after { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: var(--color-wire); }
+.stage::after { background: var(--color-teal); transform: scaleX(var(--p)); transform-origin: 0 50%; }
+.stage[aria-current] { color: var(--color-white); }
+@media (hover: hover) { .stage:hover { color: var(--color-white); } }
+
+@media (width >= 48rem) and (width < 64rem) {
+  .infra-list > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.5rem; }
+}
+@media (width >= 48rem) {
+  .title-block { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .infra-list dd { margin-top: 0.0625rem; }
+  .hub-copy { grid-template-columns: 1fr auto; align-items: baseline; }
+  .hub-text, .hub-actions { grid-column: 1 / -1; }
+}
+@media (width >= 64rem) {
+  .project { min-height: calc(100svh - var(--header)); display: grid; }
+  .project-grid { grid-template-rows: 1fr auto; }
+  .title-block { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .proof-head { align-items: end; }
+  .engage-row { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .engage-row > :first-child { grid-column: 1 / span 7; }
+  .engage-row > :last-child { grid-column: 8 / -1; }
+  .stages ol { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2rem; }
+
+  .hub-stage { align-items: center; min-height: calc(100svh - var(--header) - var(--stages) - 2.5rem); }
+  .hub-map { --s: min(43rem, 86svh, 47vw); height: calc(var(--s) * 0.88); margin-top: 0; }
+  .hub-figure, .hub-tabs { position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s); margin: calc(var(--s) * -0.52) 0 0 calc(var(--s) / -2); }
+  .hub-tabs { display: block; pointer-events: none; }
+  .hub-tab { position: absolute; pointer-events: auto; padding: 0.25rem 0.5rem; border: 0; min-height: 2.75rem; }
+  .hub-tab b { font-size: 1.0625rem; padding-bottom: 0.25rem; }
+  .hub-tab span { display: block; font-size: var(--text-note); line-height: 1.3; }
+  .hub-tab[aria-selected='true'] { background: none; color: var(--color-ink); }
+  .hub-tab[aria-selected='true'] b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; text-decoration-color: var(--color-teal); }
+  .hub-tab[data-node='ancorasign'] { right: 72%; top: 71%; text-align: right; }
+  .hub-tab[data-node='sindancora'] { left: 72%; top: 71%; }
+  .hub-tab[data-node='myprocess'] { right: 69%; top: 41.3%; translate: 0 -50%; text-align: right; }
+  .hub-tab[data-node='ancoradv'] { left: 69%; top: 41.3%; translate: 0 -50%; }
+  .hub-tab[data-node='ancoraline'] { left: 50%; top: 89.5%; translate: -50% 0; text-align: center; white-space: nowrap; }
+}
+@media (width >= 80rem) { .hub-tab[data-node='ancoradv'] { white-space: nowrap; } }
+@media (hover: hover) and (width >= 64rem) { .hub-tab:hover b { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; } }
+@media (width >= 64rem) and (prefers-reduced-motion: no-preference) {
+  /* Espaço para a âncora passar por cima do nome antes de pousar no seletor. */
+  .hub-head { min-height: 76svh; padding-top: 0; display: grid; align-items: center; }
+  .hub-mark { will-change: transform; }
+}
+@media (width < 40rem) {
+  .opening { background: linear-gradient(to top, rgb(6 19 41 / 0.94), rgb(6 19 41 / 0.76) 44%, rgb(6 19 41 / 0.2) 76%, transparent 90%); }
+  .infra { background: linear-gradient(to bottom, rgb(6 19 41 / 0.9), rgb(6 19 41 / 0.9) 64%, rgb(6 19 41 / 0) 86%); }
+  .hub-tabs { gap: 0.375rem; }
+  .hub-tab { padding-inline: 0.5rem; }
+  .hub-tab b { font-size: 0.9375rem; }
+  .proof-screen { aspect-ratio: auto; height: 84vw; }
+  .engage-act .btn { width: 100%; }
+  .project::before { background: rgb(243 246 248 / 0.72); }
+}
+@media (width < 40rem) and (height < 44rem) { .opening { background: linear-gradient(to top, rgb(6 19 41 / 0.94), rgb(6 19 41 / 0.8) 62%, rgb(6 19 41 / 0.24) 90%, transparent); } }
+/* Celular deitado: o título encolhe para os botões caberem, e a sombra vem do lado do texto. */
+@media (width >= 40rem) and (height < 34rem) {
+  .opening { padding-block: calc(var(--header) + 1rem) calc(var(--stages) + 1rem); background: linear-gradient(to right, rgb(6 19 41 / 0.9), rgb(6 19 41 / 0.72) 55%, rgb(6 19 41 / 0.2)); }
+  .opening h1 { font-size: 3rem; }
+  .opening-lead { margin-top: 0.75rem; }
+  .opening .actions { margin-top: 1rem; }
+}
+/* Sem JavaScript não há como trocar de aba: os cinco produtos aparecem em sequência. */
+@media (scripting: none) {
+  .hub-panels { gap: 3.5rem; }
+  .hub-panel { grid-area: auto; visibility: visible; opacity: 1; }
+  .hub-panel .screen { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub-panel, .hub-panel .screen, .hub-ring, .stages { transition: none !important; }
+}

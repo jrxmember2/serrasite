@@ -1,321 +1,122 @@
-# Serratech Soluções Digitais Corporativas e Condominiais
+# Serratech, site institucional
 
-Site institucional da Serratech, fábrica de software e desenvolvedora do ÂncoraHUB. O posicionamento destaca fluxos de trabalho mais simples, proteção das informações e tempo para novos negócios. Administradoras são parceiras da Serratech.
+Site da Serratech, fábrica de software e criadora do ÂncoraHUB. As páginas saem como arquivos estáticos atrás de um nginx, e um serviço pequeno em Node, no mesmo contêiner, entrega o formulário de contato por e-mail.
 
-O estado da entrega, as validações e os próximos passos estão em [docs/CONTEXTO-ATUAL.md](docs/CONTEXTO-ATUAL.md).
+O contexto do produto está em [PRODUCT.md](PRODUCT.md), o sistema visual em [DESIGN.md](DESIGN.md) e o andamento em [docs/CONTEXTO-ATUAL.md](docs/CONTEXTO-ATUAL.md).
 
-## Visão geral
+## Tecnologias
 
-- Identidade em creme, ameixa e coral, com arte de abertura e transições de rolagem em GSAP.
-- Vitrine de SindÂncora, ÂncoraSign, ÂncorADV e MyProcess, com telas em WebP. Em telas menores ou com movimento reduzido, as telas aparecem junto de cada produto.
-- O ÂncoraHUB permanece em `/ancora`, com o ÂncorADV identificado como **em breve**. O MyProcess tem página própria em `/myprocess`.
-- O SindÂncora tem galeria por área e ampliação acessível. As telas dos quatro produtos ficam em `public/media/products/`.
-- Visualização da infraestrutura distribuída entre Helsinki, Nuremberg, Ohio e São Paulo, com Hetzner, AWS e Oracle. A simulação de incidente é ilustrativa e não consulta servidores.
-- Fontes locais sob Open Font License, responsividade, navegação por teclado e respeito a movimento reduzido.
-- Preparado para deploy via Docker com Nginx, incluindo fallback para rotas do React Router.
-- SEO básico por página, `robots.txt`, `sitemap.xml`, `manifest` e metadados sociais.
+- Next.js (App Router, `output: 'export'`), React 19 e TypeScript
+- Tailwind CSS v4 com os tokens em `src/app/globals.css` (`@theme`)
+- GSAP com ScrollTrigger para a abertura e os capítulos; Motion para o menu
+- React Three Fiber só na sala ao vivo da home, com a imagem estática como alternativa
+- Docker e nginx em produção, com Node e Nodemailer só para o envio do formulário
 
-## Tecnologias utilizadas
-
-- React 18
-- Vite 5
-- React Router DOM
-- CSS autoral responsivo e GSAP para animações de entrada e scroll
-- Docker + Nginx para produção
-
-## Estrutura de pastas
-
-```text
-serrasite/
-├─ public/
-│  ├─ favicon.svg
-│  ├─ og-cover.png
-│  ├─ robots.txt
-│  ├─ sitemap.xml
-│  └─ site.webmanifest
-├─ src/
-│  ├─ components/
-│  │  ├─ Footer.jsx
-│  │  ├─ Header.jsx
-│  │  ├─ Icon.jsx
-│  │  ├─ PageHero.jsx
-│  │  ├─ SectionHeading.jsx
-│  │  └─ Seo.jsx
-│  ├─ data/
-│  │  └─ siteContent.js
-│  ├─ pages/
-│  │  ├─ AboutPage.jsx
-│  │  ├─ AncoraPage.jsx
-│  │  ├─ AppSindicoPage.jsx
-│  │  ├─ ClientPortalPage.jsx
-│  │  ├─ ContactPage.jsx
-│  │  ├─ HomePage.jsx
-│  │  ├─ NotFoundPage.jsx
-│  │  └─ SolutionsPage.jsx
-│  ├─ App.jsx
-│  ├─ main.jsx
-│  └─ styles.css
-├─ .dockerignore
-├─ .env.example
-├─ .gitignore
-├─ Dockerfile
-├─ nginx.conf
-├─ package.json
-└─ vite.config.js
-```
-
-## Variáveis de ambiente
-
-Crie um arquivo `.env` a partir de `.env.example` quando quiser customizar links reais:
-
-```bash
-cp .env.example .env
-```
-
-Variáveis disponíveis:
-
-- `VITE_SITE_URL`: domínio principal do site
-- `VITE_CONTACT_EMAIL`: e-mail comercial exibido no site
-- `VITE_WHATSAPP_URL`: link completo do WhatsApp
-- `VITE_LINKEDIN_URL`: URL da página no LinkedIn
-- `VITE_INSTAGRAM_URL`: URL da página no Instagram
-
-## Como rodar localmente
-
-### 1. Instalar dependências
+## Como rodar
 
 ```bash
 npm install
+npm run dev        # desenvolvimento, porta 3000
+npm run typecheck  # tipos
+npm run build      # gera out/ e confere se toda rota tem HTML
+npm run preview    # imagem de produção no Docker, em http://localhost:8090
+npm run cartoes    # refaz os cartões de compartilhamento e os ícones (precisa do Chrome)
 ```
 
-### 2. Iniciar ambiente de desenvolvimento
+A abertura animada toca uma vez por sessão. `/?intro` mostra de novo.
 
-```bash
-npm run dev
+Na prévia, o formulário entrega em uma caixa de teste, em http://localhost:8025. Nenhum e-mail sai do computador. No `npm run dev` só existem as páginas: o envio precisa da prévia.
+
+## Pastas
+
+```text
+src/
+├─ app/                 rotas (uma pasta por URL), layout, sitemap, 404 e globals.css
+├─ components/
+│  ├─ intro/            abertura em relógio que entrega o logotipo ao cabeçalho
+│  ├─ nav/              cabeçalho, painel do menu e menu do celular
+│  ├─ home/             sala, capítulos, barra de estágios e seletor do ÂncoraHUB
+│  └─ page/             blocos das páginas internas, formulário e políticas
+├─ content/             textos, produtos, perguntas, menu, SEO, dados estruturados e documentos legais
+├─ fonts/               Libre Franklin e B612 com as licenças OFL
+├─ lib/                 registro único do GSAP e medição com consentimento
+└─ styles/              estilos por área: cabeçalho, abertura, home, páginas e aviso de cookies
+server/
+├─ contato.mjs          recebe o formulário, confere e envia por SMTP
+└─ 50-contato.sh        sobe o serviço junto com o nginx
+public/
+├─ brand/               logotipos originais, sem redesenho
+└─ media/               telas dos produtos, imagens da sala e cartões de compartilhamento
+scripts/
+├─ postbuild.mjs        remove material local do pacote e valida rotas e cartões
+├─ cartoes.mjs          gera os cartões de compartilhamento e os ícones
+└─ cena/                origem da ilustração 3D da sala
+ancoraline/             página da Âncora Line, com build próprio em Vite
 ```
 
-O Vite abrirá o projeto na porta `5173` por padrão.
+## Onde trocar as mídias
 
-## Como gerar build de produção
+| Slot | Arquivos | Marcado em |
+| --- | --- | --- |
+| Foto da sala de infraestrutura | `public/media/sala/corredor-*` | `src/components/home/Room.tsx` |
+| Foto da equipe | `public/media/sala/recorte-rack-aceso.webp` | `src/app/sobre/page.tsx` |
 
-```bash
-npm run build
-```
+Procure por `TODO: asset real` no código. Até lá, a sala é uma ilustração 3D própria, nunca apresentada como foto.
 
-O resultado será gerado em `dist/`.
+## Origem das imagens
 
-Para testar localmente o build:
+- `public/brand`: logotipos entregues pela Serratech, sem redesenho: `serratech.svg`, a versão clara `serratech-claro.svg` e a âncora em PNG.
+- `public/media/sala` e `public/media/robo`: ilustração 3D feita para este site. Receita completa em `scripts/cena/LEIA-ME.md`.
+- `public/media/products`: telas reais dos produtos com dados fictícios. As `sindancora-*.webp` foram capturadas da interface original do SindÂncora com um condomínio inventado; na da LemeIA o botão "WhatsApp" foi ocultado. `showcase-ancoraline.webp` é a página publicada da Âncora Line. Em `ancorasign-editor.webp` o rodapé da captura foi completado com a própria tela, no lugar da borda da janela.
+- `public/media/share`, `favicon.ico`, `apple-touch-icon.png` e `icon-*.png`: gerados por `npm run cartoes` com o logotipo, a sala e as telas acima. Rode de novo quando uma delas mudar.
+- `public/og-cover.png`: a capa única de antes. Fica no mesmo endereço porque links já compartilhados apontam para ela.
 
-```bash
-npm run preview
-```
+## Variáveis de ambiente
 
-O preview roda na porta `4173`.
+Veja `.env.example`. As do site valem no momento do build e são opcionais:
 
-## Docker para produção
+| Variável | Uso |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | domínio usado em canonical, sitemap e imagem social |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | e-mail de contato |
+| `NEXT_PUBLIC_WHATSAPP_URL`, `NEXT_PUBLIC_LINKEDIN_URL`, `NEXT_PUBLIC_INSTAGRAM_URL` | trocam o canal; em branco, o canal some do site |
+| `NEXT_PUBLIC_META_PIXEL_ID` | número do Pixel da Meta. Em branco, o Pixel não existe no site |
 
-O projeto já possui `Dockerfile` multi-stage:
+As do formulário são lidas com o contêiner no ar. Trocar uma pede só reiniciar, sem novo build:
 
-1. Usa `node:22-alpine` para instalar dependências e gerar o build.
-2. Usa `nginx:alpine` para servir os arquivos estáticos.
-3. Expõe a porta `80`.
+| Variável | Uso |
+| --- | --- |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | servidor de e-mail. A porta padrão é 587, com TLS obrigatório; 465 também serve |
+| `SMTP_FROM` | remetente, quando for diferente de `SMTP_USER` |
+| `CONTACT_TO` | caixa que recebe as mensagens. Padrão: `contato@serratech.tec.br` |
+| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | verificação contra robôs da Cloudflare. As duas ou nenhuma |
 
-### Build da imagem
+Sem `SMTP_HOST`, o formulário avisa que não conseguiu enviar e oferece o WhatsApp com a mensagem pronta. Senha e chave secreta ficam só no Coolify.
 
-```bash
-docker build -t serratech-site .
-```
+## Medição e publicidade
 
-### Rodar localmente com Docker
+O Google Analytics (propriedade "Site Serratech", `G-GFRYMZW2EX`) e o Pixel da Meta só são baixados depois do sim no aviso de cookies. O código está em `src/lib/tracking.ts` e o aviso em `src/components/Consent.tsx`.
 
-```bash
-docker run --rm -p 8080:80 serratech-site
-```
+- A resposta fica no navegador da pessoa por 12 meses. "Preferências de cookies", no rodapé, reabre a pergunta.
+- Fora de `serratech.tec.br` o aviso funciona e nada é enviado: a prévia não conta visita.
+- Eventos: visitas por página, `generate_lead` (mensagem enviada, com o assunto) e `contact` (clique no WhatsApp ou no e-mail). Nome, e-mail, telefone e mensagem nunca vão junto.
+- Para ligar o Pixel, basta o número em `NEXT_PUBLIC_META_PIXEL_ID`. O aviso ganha a categoria Publicidade, as duas políticas passam a falar dela e quem já respondeu é perguntado de novo.
+- Na propriedade do Google, "Alterações na página de acordo com os eventos do histórico de navegação" fica desligada. O site conta as trocas de página, e ligar de novo conta em dobro.
 
-Depois acesse `http://localhost:8080`.
+## Publicação
 
-## GitHub
+O Coolify gera a imagem a partir do `Dockerfile` da raiz. O contêiner escuta na porta 80 e o TLS termina no proxy. O `nginx.conf` cuida de `www` para o domínio raiz, barra final, 404 de verdade, cache e cabeçalhos de segurança, e leva `/api/contato` ao serviço do formulário.
 
-### Criar e enviar o projeto para o GitHub
+As páginas saem com `no-transform` no `Cache-Control`. Sem isso, a proteção de e-mail da Cloudflare troca os endereços no HTML e o React acusa diferença. Como a Cloudflare também deixa de comprimir, o gzip é do nginx.
 
-```bash
-git init
-git add .
-git commit -m "primeira versão do site serratech"
-git branch -M main
-git remote add origin URL_DO_REPOSITORIO
-git push -u origin main
-```
+## Regras do conteúdo
 
-Se o repositório já existir localmente, ignore o `git init` e apenas configure o `remote` se necessário.
-
-## Deploy no EasyPanel
-
-O projeto foi preparado para funcionar bem em deploy via repositório Git com `Dockerfile`.
-
-### Porta interna da aplicação
-
-- Porta interna para este projeto: `80`
-
-### Domínios sugeridos
-
-- `serratech.tec.br`
-- `www.serratech.tec.br`
-- `site.serratech.tec.br`
-
-Atualize `VITE_SITE_URL` e `public/sitemap.xml` quando definir o domínio final.
-
-## Tutorial passo a passo para publicar no EasyPanel
-
-### Passo 1
-
-Criar um repositório no GitHub.
-
-### Passo 2
-
-Subir o código para o GitHub com os comandos:
-
-```bash
-git init
-git add .
-git commit -m "primeira versão do site serratech"
-git branch -M main
-git remote add origin URL_DO_REPOSITORIO
-git push -u origin main
-```
-
-### Passo 3
-
-Entrar no EasyPanel.
-
-### Passo 4
-
-Criar um novo projeto ou um novo serviço.
-
-### Passo 5
-
-Escolher a opção de deploy via GitHub ou repositório Git.
-
-### Passo 6
-
-Informar:
-
-- URL do repositório
-- Branch `main`
-- Caminho do projeto, se o repositório tiver mais de uma aplicação
-- `Dockerfile`, caso o EasyPanel peça o método de build
-
-### Passo 7
-
-Configurar a porta interna da aplicação.
-
-- Como este projeto usa Nginx no container, a porta interna é `80`
-
-### Passo 8
-
-Configurar o domínio no EasyPanel.
-
-Exemplos:
-
-- `site.serratech.tec.br`
-- `www.serratech.tec.br`
-- `serratech.tec.br`
-
-### Passo 9
-
-Ativar SSL/HTTPS pelo EasyPanel.
-
-- Normalmente isso é feito na configuração do domínio com Let's Encrypt
-- Após ativar, valide o certificado e o redirecionamento para HTTPS
-
-### Passo 10
-
-Realizar o primeiro deploy.
-
-### Passo 11
-
-Testar:
-
-- Home
-- Sobre
-- Produtos e soluções
-- Âncora
-- App Síndico
-- Contato
-- Portal do Cliente
-- Responsividade no celular
-- Menu mobile
-- Formulários visuais
-
-### Passo 12
-
-Como atualizar o site depois:
-
-1. Fazer alterações no código
-2. Commitar
-3. Enviar para o GitHub
-4. No EasyPanel, aguardar o pull automático da nova versão ou acionar `Redeploy` manualmente
-
-## Como configurar domínio
-
-1. Adicione o domínio no serviço correspondente dentro do EasyPanel.
-2. Aponte os registros DNS para a VPS conforme a documentação do seu provedor.
-3. Após propagação, associe o domínio ao serviço.
-4. Ative SSL e teste as versões com e sem `www`.
-
-## Como configurar HTTPS/SSL
-
-1. Abra a área do domínio dentro do EasyPanel.
-2. Ative SSL automático.
-3. Aguarde a emissão do certificado.
-4. Teste acesso em `https://`.
-
-## Como atualizar o site após novos commits
-
-```bash
-git add .
-git commit -m "ajustes no site serratech"
-git push origin main
-```
-
-Depois disso:
-
-- Se o EasyPanel estiver com deploy automático por push, ele publicará a nova versão.
-- Caso não esteja, faça o redeploy manual pelo painel.
-
-## Erros comuns de deploy e como resolver
-
-### 1. Build falha por dependências
-
-- Confirme que `package-lock.json` foi enviado ao GitHub.
-- Rode `npm install` localmente e teste `npm run build` antes do push.
-
-### 2. Rotas do React não funcionam ao atualizar a página
-
-- Verifique se o `nginx.conf` está usando `try_files $uri $uri/ /index.html;`
-- Esse projeto já está configurado dessa forma.
-
-### 3. Domínio abre sem HTTPS
-
-- Confirme se o domínio já propagou.
-- Reative o SSL no EasyPanel após a propagação.
-
-### 4. Metadados e SEO ainda mostram domínio antigo
-
-- Atualize `VITE_SITE_URL`
-- Ajuste `public/sitemap.xml`
-- Gere novo build e faça novo deploy
-
-### 5. Links de contato ainda estão com placeholders
-
-- Configure o `.env` com WhatsApp, e-mail e redes sociais reais
-- Gere novo build após alterar as variáveis
-
-## Observações de produção
-
-- O contato prepara um e-mail com os campos informados. O cliente revisa e envia em seu aplicativo de e-mail; a interface não afirma que uma mensagem foi enviada. Para envio direto pelo site, será necessário integrar um serviço de recebimento.
-- O acesso ao produto encaminha ao login oficial do SindÂncora. Não existe autenticação simulada no site institucional.
-- WhatsApp e redes sociais só aparecem quando os links estão configurados. Links vazios não geram botões sem destino.
-- Frequência de backup, retenção, RPO/RTO e SLA não são inventados pelo conteúdo comercial. A comunicação usa a política rigorosa de backup, espelhamento regional e validação externa informados pela empresa.
-- Os documentos legais mantêm suas URLs. Todas as rotas têm HTML pré-renderizado; `/ancoradv` integra o sitemap.
-- A imagem social de compartilhamento está em `public/og-cover.png`.
+- As URLs atuais são contrato público. `/legal/rebeca-medina-advocacia/politica-de-privacidade` está registrada na Google Play.
+- Números autorizados: +30 condomínios implantados e +5.000 unidades atendidas. Não criar outros, nem SLA, certificação ou prazo de recuperação.
+- ÂncorADV aparece sempre com "em breve" até o lançamento.
+- Administradoras de condomínios são clientes. O texto não fala em parceria com elas, porque soa como permuta.
+- O formulário envia pelo próprio site. A tela só diz "Mensagem enviada" depois que o servidor de e-mail aceita; se falhar, o texto continua lá.
+- Medição e publicidade só com o sim da pessoa, e as duas políticas prometem isso. Serviço novo pede categoria no aviso, texto em `src/content/cookies.ts` e em `src/content/legal.ts`.
+- Dados estruturados só repetem o que está na página. Sem nota, avaliação ou preço.
+- Sem planos nem preços dos produtos: o caminho é "Pedir uma proposta". Duas formas de contratar, sem time dedicado.
+- `public/imgs`, `.agents` e `output` são material local e não entram em commit nem na imagem publicada.

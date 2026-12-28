@@ -1,12 +1,25 @@
 {
-  "name": "Serratech Solucoes Digitais",
+  "name": "Serratech",
   "short_name": "Serratech",
-  "description": "Tecnologia, seguranca e inovacao para empresas e condominios.",
-  "theme_color": "#faf7f2",
-  "background_color": "#faf7f2",
-  "display": "standalone",
+  "description": "Software que devolve tempo. Sistemas sob medida e produtos próprios para simplificar rotinas e proteger informações.",
+  "lang": "pt-BR",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
+  "display": "browser",
   "start_url": "/",
   "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "/favicon.svg",
       "sizes": "any",

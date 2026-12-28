@@ -1,7 +1,17 @@
 node_modules
+.next
+out
 dist
 dist-ancoraline
 .git
 .gitignore
+.env*
 README.md
 npm-debug.log*
+
+# Material local que nunca pode entrar na imagem publicada
+.agents
+.impeccable
+output
+docs
+public/imgs

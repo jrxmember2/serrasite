@@ -1,0 +1,40 @@
+/* Abertura. Só existe na tela com html.intro-on (script do <head>); sem JS nunca aparece. */
+.intro { --dial: clamp(19.5rem, 60vmin, 33rem); position: fixed; inset: 0; z-index: 90; display: none; }
+html.intro-on .intro { display: block; }
+.intro-dark { position: absolute; inset: 0; display: grid; place-items: center; background: var(--color-night); color: var(--color-white); }
+.intro-dial { position: absolute; width: var(--dial); height: var(--dial); overflow: visible; }
+.intro-tick { stroke: var(--color-white); stroke-width: 2.4; opacity: 0; }
+.intro-tick[data-hour] { stroke-width: 4; }
+.intro-tick[data-hand] { stroke-width: 6; }
+.intro-tick[data-on] { animation: tick-on 0.42s linear forwards; }
+.intro-tick[data-hand][data-on] { animation-name: tick-hand; }
+@keyframes tick-on { 0% { opacity: 0; stroke: var(--color-teal); } 28% { opacity: 1; stroke: var(--color-teal); } 100% { opacity: 1; stroke: var(--color-white); } }
+@keyframes tick-hand { 0% { opacity: 0; stroke: var(--color-white); } 28% { opacity: 1; stroke: var(--color-white); } 100% { opacity: 1; stroke: var(--color-teal); } }
+
+.intro-logo { position: absolute; width: calc(var(--dial) * 0.585); height: auto; }
+.intro-logo img { display: block; width: 100%; height: auto; }
+.intro-dim { opacity: 0.13; }
+.intro-fill { --p: 0; position: absolute; inset: 0; clip-path: inset(-10% calc((1 - var(--p)) * 100%) -10% 0); }
+/* O degradê do símbolo termina em marinha e sumiria no fundo escuro: uma cópia branca translúcida só sobre ele. */
+.intro-lift { position: absolute; inset: 0; filter: brightness(0) invert(1); opacity: 0.3; clip-path: inset(0 83% 0 0); }
+.intro-shine { --s: -30%; position: absolute; inset: 0; filter: brightness(0) invert(1); mask-image: linear-gradient(105deg, transparent calc(var(--s) - 14%), #000 var(--s), transparent calc(var(--s) + 14%)); }
+
+.intro-clock { position: absolute; top: calc(50% + var(--dial) * 0.2); display: flex; align-items: baseline; font-family: var(--font-title); font-weight: var(--weight-title); font-size: calc(var(--dial) * 0.062); line-height: 1; letter-spacing: 0; }
+.intro-digit { display: inline-block; width: 0.64em; height: 1em; overflow: hidden; text-align: center; mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+.intro-strip { display: block; will-change: transform; }
+.intro-strip b { display: block; height: 1em; font-weight: inherit; }
+/* 14h32: o "h" entra entre as duplas sem quebrar a ordem dos dígitos */
+.intro-digit[data-pair='0'], .intro-digit[data-pair='1'] { order: 1; }
+.intro-clock small { order: 2; margin-inline: 0.12em; font-size: 0.62em; color: var(--color-mist); }
+.intro-digit[data-pair='2'], .intro-digit[data-pair='3'] { order: 3; }
+
+.intro-sheet { position: absolute; inset: 0; display: grid; place-items: center; background: var(--color-white); visibility: hidden; }
+.intro-skip { position: absolute; right: var(--gutter); bottom: 1.25rem; min-height: 2.75rem; padding: 0 0.25rem; color: var(--color-mist); font-size: var(--text-note); text-decoration: underline; text-underline-offset: 0.3em; text-decoration-color: var(--color-wire); }
+
+/* Enquanto a abertura toca, a folha branca faz o papel da barra do cabeçalho. */
+html.intro-on .header { z-index: 95; background: transparent; border-color: transparent; pointer-events: none; }
+html.intro-clear .intro { pointer-events: none; }
+html.intro-clear .header { pointer-events: auto; }
+html.intro-on [data-header-logo] { visibility: hidden; }
+html.intro-on [data-header-item], html.intro-on [data-rise] { opacity: 0; }
+@media print { .intro { display: none !important; } }

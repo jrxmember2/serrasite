@@ -1,4 +1,14 @@
 User-agent: *
 Allow: /
+Disallow: /.env
+Disallow: /*/.env
+Disallow: /.git
+Disallow: /*/.git
+Disallow: /wp-admin
+Disallow: /wp-content
+Disallow: /wp-includes
+Disallow: /*.php$
+Disallow: /*.php?
+Disallow: /*.php/
 
 Sitemap: https://serratech.tec.br/sitemap.xml

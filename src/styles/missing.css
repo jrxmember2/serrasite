@@ -1,0 +1,73 @@
+/* 404: o robô que perdeu a cabeça.
+   A ilustração tem 2,5:1 e o robô fica a 70% da largura dela. O quadro é medido pela altura da cena,
+   e --pos diz em que ponto da janela o robô fica. As outras posições são frações da ilustração. */
+.missing { --pos: 0.5; display: grid; grid-template-rows: minmax(16rem, 1fr) auto; min-height: calc(100svh - var(--header)); overflow: clip; background: var(--color-night); color: var(--color-white); }
+.robot-scene { order: -1; container-type: size; position: relative; overflow: hidden; }
+.robot-stage { --w: clamp(250cqh, 100cqw, 280cqh); position: absolute; bottom: 0; left: max(var(--pos) * 100cqw - 0.7 * var(--w), 100cqw - var(--w)); width: var(--w); aspect-ratio: 2.5; }
+.robot-stage picture { display: contents; }
+.robot-stage picture img, .robot-glare { position: absolute; inset: 0; width: 100%; height: 100%; }
+.robot-spring { position: absolute; left: 64%; top: 24%; width: 16%; height: 26%; max-width: none; transform-origin: 48.6% 84.9%; }
+.robot-glare { opacity: 0; mix-blend-mode: screen; pointer-events: none; }
+/* Em janela mais larga que a ilustração, a borda esquerda se perde no fundo. */
+.robot-stage::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 14%; background: linear-gradient(to right, var(--color-night), rgb(6 19 41 / 0)); pointer-events: none; }
+
+/* Visor: a matriz encaixa os LEDs na inclinação da cabeça. */
+.robot-face { position: absolute; left: 64.19%; top: 71.57%; width: 9.2%; height: 13.43%; transform-origin: 0 0; transform: matrix(0.997, -0.0761, 0.0849, 0.9964, 0, 0); overflow: visible;
+  background: radial-gradient(circle, rgb(126 170 220 / 0.13) 0 30%, transparent 38%) 0 0 / calc(100% / 27) calc(100% / 15); }
+.robot-face path { fill: none; stroke: #5ff0e3; stroke-width: 0.8; stroke-linecap: round; filter: drop-shadow(0 0 0.35px rgb(0 184 172 / 0.9)); }
+
+.robot-sparks { position: absolute; left: 51.78%; top: 6%; width: 40%; height: 94%; pointer-events: none; }
+.robot-touch { position: absolute; left: 52%; top: 30%; width: 36%; height: 67%; cursor: pointer; }
+
+/* A fala flutua onde devia estar a cabeça. */
+.robot-talk { position: absolute; left: 70.65%; top: 29.2%; width: max-content; max-width: min(20rem, 100cqw - 2.5rem); translate: -50% -100%; padding: 0.75rem 1.125rem; border-radius: var(--radius-screen); background: var(--color-white); color: var(--color-ink); --ring: var(--color-ink); text-align: center; }
+.robot-talk::after { content: ''; position: absolute; left: calc(50% - 0.5rem); top: calc(100% - 1px); width: 1rem; height: 0.75rem; background: inherit; clip-path: polygon(0 0, 100% 0, 42% 100%); }
+.robot-says p { font-family: var(--font-title); font-weight: var(--weight-title); line-height: 1.3; text-wrap: balance; }
+.robot-says .link { min-height: 2.75rem; margin-bottom: -0.625rem; padding-inline: 0.75rem; color: var(--color-ink); }
+/* O anel fica por dentro: por fora ele cobriria a frase de cima. */
+.robot-says .link:focus-visible { outline-width: 2px; outline-offset: -0.375rem; }
+
+.missing-wrap { position: relative; z-index: 1; padding: 1.25rem 0 clamp(1.75rem, 6vh, 4rem); }
+.missing h1 { font-size: min(9.2vw, 3.5rem); line-height: 0.96; letter-spacing: -0.036em; }
+.missing h1 span { display: block; text-wrap: balance; }
+.missing-copy > p { max-width: 34rem; margin-top: 1.125rem; font-size: var(--text-lead); line-height: 1.5; color: #e3eaf4; }
+.missing .actions { margin-top: 1.5rem; }
+.missing .btn[aria-disabled='true'] { cursor: progress; }
+@media (width < 40rem) { .missing .actions .btn { width: 100%; } }
+
+/* A ilustração se dissolve no fundo do texto. */
+.robot-scene::after { content: ''; position: absolute; inset: auto 0 0; height: 14%; background: linear-gradient(to top, var(--color-night), rgb(6 19 41 / 0)); pointer-events: none; }
+
+/* Tela deitada: texto à esquerda, robô à direita, na mesma cena de ponta a ponta. */
+@media (min-aspect-ratio: 4/3) and (width >= 40rem) {
+  .missing { --pos: 0.7; position: relative; grid-template-rows: minmax(0, 1fr); }
+  .robot-scene { position: absolute; inset: 0; }
+  .robot-scene::after { inset: 0; height: auto; background: linear-gradient(to right, rgb(6 19 41 / 0.92), rgb(6 19 41 / 0.74) 28%, rgb(6 19 41 / 0) 56%), linear-gradient(to top, rgb(6 19 41 / 0.7), rgb(6 19 41 / 0) 26%); }
+  .missing-wrap { align-self: end; padding-top: 2rem; pointer-events: none; }
+  .missing-copy > * { pointer-events: auto; }
+  .missing h1 { width: fit-content; font-size: clamp(2.5rem, 5.5vw, 5.75rem); }
+  .missing h1 span { max-width: 8em; }
+  /* O texto para antes da bota esquerda, que avança conforme a altura da tela. */
+  .missing-copy > :not(h1) { max-width: min(33rem, var(--pos) * 100vw - 0.4575 * (100svh - var(--header)) - max(var(--gutter), (100vw - 86rem) / 2) - 1.25rem); }
+}
+@media (min-aspect-ratio: 4/3) and (width >= 75rem) { .missing-copy > p span { display: block; } }
+
+/* Celular deitado: a frase cabe em duas linhas e o robô vai mais para o canto. */
+@media (min-aspect-ratio: 4/3) and (width >= 40rem) and (height < 30rem) {
+  .missing { --pos: 0.76; }
+  .robot-scene::after { background: linear-gradient(to right, rgb(6 19 41 / 0.92), rgb(6 19 41 / 0.8) 36%, rgb(6 19 41 / 0) 66%); }
+  .missing-wrap { padding: 1rem 0 1.25rem; }
+  .missing h1 { font-size: max(1.875rem, 10svh); }
+  .missing h1 span { max-width: none; }
+  .missing-copy > :not(h1) { max-width: 34rem; }
+  .missing-copy > p { margin-top: 0.75rem; font-size: 1rem; }
+  .missing-copy > p span { display: block; }
+  .missing .actions { gap: 0.5rem; margin-top: 1rem; }
+  .missing .btn { padding-inline: 1rem; }
+  .missing .btn[data-kind='secondary']:not(:hover) { --bg: rgb(6 19 41 / 0.72); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .robot-says { animation: robot-says 0.42s var(--ease-out-expo); transform-origin: 50% 100%; }
+  @keyframes robot-says { from { opacity: 0; transform: translateY(0.375rem) scale(0.94); } }
+}

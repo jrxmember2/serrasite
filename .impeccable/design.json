@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T16:48:19.412Z",
+  "title": "Design System: Serratech, site institucional",
+  "extensions": {
+    "colorMeta": {
+      "white": {
+        "role": "neutral",
+        "displayName": "Branco",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 90)",
+          "oklch(27.0% 0.000 90)",
+          "oklch(38.0% 0.000 90)",
+          "oklch(50.0% 0.000 90)",
+          "oklch(61.0% 0.000 90)",
+          "oklch(73.0% 0.000 90)",
+          "oklch(84.0% 0.000 90)",
+          "oklch(95.0% 0.000 90)"
+        ]
+      },
+      "ice": {
+        "role": "neutral",
+        "displayName": "Gelo",
+        "canonical": "#f3f6f8",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 236)",
+          "oklch(27.0% 0.003 236)",
+          "oklch(38.0% 0.003 236)",
+          "oklch(50.0% 0.004 236)",
+          "oklch(61.0% 0.004 236)",
+          "oklch(73.0% 0.003 236)",
+          "oklch(84.0% 0.002 236)",
+          "oklch(95.0% 0.002 236)"
+        ]
+      },
+      "steel": {
+        "role": "neutral",
+        "displayName": "Aço claro",
+        "canonical": "#dfe7ee",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 244)",
+          "oklch(27.0% 0.009 244)",
+          "oklch(38.0% 0.010 244)",
+          "oklch(50.0% 0.012 244)",
+          "oklch(61.0% 0.011 244)",
+          "oklch(73.0% 0.009 244)",
+          "oklch(84.0% 0.007 244)",
+          "oklch(95.0% 0.005 244)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Fio claro",
+        "canonical": "#cfd9e4",
+        "tonalRamp": [
+          "oklch(15.0% 0.009 251)",
+          "oklch(27.0% 0.012 251)",
+          "oklch(38.0% 0.015 251)",
+          "oklch(50.0% 0.018 251)",
+          "oklch(61.0% 0.016 251)",
+          "oklch(73.0% 0.013 251)",
+          "oklch(84.0% 0.011 251)",
+          "oklch(95.0% 0.008 251)"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Marinha do logotipo",
+        "canonical": "#0e2a57",
+        "tonalRamp": [
+          "oklch(15.0% 0.044 260)",
+          "oklch(27.0% 0.058 260)",
+          "oklch(38.0% 0.072 260)",
+          "oklch(50.0% 0.086 260)",
+          "oklch(61.0% 0.078 260)",
+          "oklch(73.0% 0.063 260)",
+          "oklch(84.0% 0.050 260)",
+          "oklch(95.0% 0.037 260)"
+        ]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Ardósia",
+        "canonical": "#465878",
+        "tonalRamp": [
+          "oklch(15.0% 0.029 262)",
+          "oklch(27.0% 0.038 262)",
+          "oklch(38.0% 0.046 262)",
+          "oklch(50.0% 0.056 262)",
+          "oklch(61.0% 0.050 262)",
+          "oklch(73.0% 0.041 262)",
+          "oklch(84.0% 0.032 262)",
+          "oklch(95.0% 0.024 262)"
+        ]
+      },
+      "navy": {
+        "role": "primary",
+        "displayName": "Marinha de superfície",
+        "canonical": "#0b2146",
+        "tonalRamp": [
+          "oklch(15.0% 0.038 260)",
+          "oklch(27.0% 0.050 260)",
+          "oklch(38.0% 0.061 260)",
+          "oklch(50.0% 0.073 260)",
+          "oklch(61.0% 0.066 260)",
+          "oklch(73.0% 0.054 260)",
+          "oklch(84.0% 0.043 260)",
+          "oklch(95.0% 0.031 260)"
+        ]
+      },
+      "night": {
+        "role": "primary",
+        "displayName": "Noite",
+        "canonical": "#061329",
+        "tonalRamp": [
+          "oklch(15.0% 0.024 260)",
+          "oklch(27.0% 0.032 260)",
+          "oklch(38.0% 0.040 260)",
+          "oklch(50.0% 0.047 260)",
+          "oklch(61.0% 0.043 260)",
+          "oklch(73.0% 0.035 260)",
+          "oklch(84.0% 0.028 260)",
+          "oklch(95.0% 0.020 260)"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Névoa",
+        "canonical": "#b9c8de",
+        "tonalRamp": [
+          "oklch(15.0% 0.018 258)",
+          "oklch(27.0% 0.023 258)",
+          "oklch(38.0% 0.028 258)",
+          "oklch(50.0% 0.034 258)",
+          "oklch(61.0% 0.031 258)",
+          "oklch(73.0% 0.025 258)",
+          "oklch(84.0% 0.020 258)",
+          "oklch(95.0% 0.015 258)"
+        ]
+      },
+      "wire": {
+        "role": "neutral",
+        "displayName": "Fio escuro",
+        "canonical": "#28426d",
+        "tonalRamp": [
+          "oklch(15.0% 0.040 260)",
+          "oklch(27.0% 0.053 260)",
+          "oklch(38.0% 0.065 260)",
+          "oklch(50.0% 0.078 260)",
+          "oklch(61.0% 0.071 260)",
+          "oklch(73.0% 0.058 260)",
+          "oklch(84.0% 0.046 260)",
+          "oklch(95.0% 0.034 260)"
+        ]
+      },
+      "teal": {
+        "role": "secondary",
+        "displayName": "Teal de sinal",
+        "canonical": "#00b8ac",
+        "tonalRamp": [
+          "oklch(15.0% 0.062 187)",
+          "oklch(27.0% 0.082 187)",
+          "oklch(38.0% 0.100 187)",
+          "oklch(50.0% 0.120 187)",
+          "oklch(61.0% 0.108 187)",
+          "oklch(73.0% 0.088 187)",
+          "oklch(84.0% 0.070 187)",
+          "oklch(95.0% 0.052 187)"
+        ]
+      },
+      "teal-deep": {
+        "role": "secondary",
+        "displayName": "Teal de leitura",
+        "canonical": "#00736c",
+        "tonalRamp": [
+          "oklch(15.0% 0.044 187)",
+          "oklch(27.0% 0.058 187)",
+          "oklch(38.0% 0.071 187)",
+          "oklch(50.0% 0.085 187)",
+          "oklch(61.0% 0.077 187)",
+          "oklch(73.0% 0.062 187)",
+          "oklch(84.0% 0.050 187)",
+          "oklch(95.0% 0.037 187)"
+        ]
+      },
+      "terra": {
+        "role": "tertiary",
+        "displayName": "Terra da ÂncoraHUB",
+        "canonical": "#793a35",
+        "tonalRamp": [
+          "oklch(15.0% 0.045 26)",
+          "oklch(27.0% 0.059 26)",
+          "oklch(38.0% 0.072 26)",
+          "oklch(50.0% 0.087 26)",
+          "oklch(61.0% 0.078 26)",
+          "oklch(73.0% 0.064 26)",
+          "oklch(84.0% 0.051 26)",
+          "oklch(95.0% 0.037 26)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Abertura",
+        "purpose": "Só a abertura da home."
+      },
+      "page": {
+        "displayName": "Título de página",
+        "purpose": "Título das páginas internas."
+      },
+      "title": {
+        "displayName": "Título de seção",
+        "purpose": "Um por seção."
+      },
+      "heading": {
+        "displayName": "Título de bloco",
+        "purpose": "Produto, painel e bloco dentro da seção."
+      },
+      "sub": {
+        "displayName": "Nome de linha",
+        "purpose": "Nome de cada item das listas em linhas."
+      },
+      "lead": {
+        "displayName": "Parágrafo de apoio",
+        "purpose": "Acompanha o título."
+      },
+      "body": {
+        "displayName": "Texto",
+        "purpose": "Texto corrido."
+      },
+      "note": {
+        "displayName": "Nota",
+        "purpose": "Apoio, estado e rodapé."
+      }
+    },
+    "shadows": [
+      {
+        "name": "menu-panel",
+        "value": "0 1px 0 #cfd9e4, 0 28px 48px -28px rgb(6 19 41 / 0.32)",
+        "purpose": "Única sombra da interface: o painel do menu enquanto cobre a página."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Entradas e trocas de estado, de 0,32 a 0,55 s."
+      },
+      {
+        "name": "ease-in-out-quint",
+        "value": "cubic-bezier(0.83, 0, 0.17, 1)",
+        "purpose": "Trechos da abertura."
+      },
+      {
+        "name": "state",
+        "value": "0.2s",
+        "purpose": "Cor e contorno sob o ponteiro."
+      },
+      {
+        "name": "scroll-scrub",
+        "value": "0.5s a 0.6s",
+        "purpose": "Atraso das cenas ligadas à rolagem."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tiny",
+        "value": "22.5rem"
+      },
+      {
+        "name": "sm",
+        "value": "40rem"
+      },
+      {
+        "name": "md",
+        "value": "48rem"
+      },
+      {
+        "name": "lg",
+        "value": "64rem"
+      },
+      {
+        "name": "xl",
+        "value": "80rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "A ação da tela, em fundo claro.",
+      "html": "<button class=\"ds-btn-primary\"><span>Conte seu projeto</span><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 3rem; padding: 0.625rem 1.25rem; border: 1px solid #0e2a57; border-radius: 0.5rem; background: #0e2a57; color: #ffffff; font: 560 1rem/1.2 'Libre Franklin', sans-serif; cursor: pointer; transition: background-color 0.22s, color 0.22s, border-color 0.22s, scale 0.12s; } .ds-btn-primary svg { transition: translate 0.32s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: #00b8ac; border-color: #00b8ac; color: #061329; } .ds-btn-primary:hover svg { translate: 3px 0; } .ds-btn-primary:focus-visible { outline: 3px solid #0e2a57; outline-offset: 3px; } .ds-btn-primary:active { scale: 0.98; }"
+    },
+    {
+      "name": "Botão secundário",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Segunda opção ao lado do principal.",
+      "html": "<button class=\"ds-btn-secondary\"><span>Ver as etapas</span><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 3rem; padding: 0.625rem 1.25rem; border: 1px solid rgb(14 42 87 / 0.34); border-radius: 0.5rem; background: transparent; color: #0e2a57; font: 560 1rem/1.2 'Libre Franklin', sans-serif; cursor: pointer; transition: background-color 0.22s, color 0.22s, border-color 0.22s, scale 0.12s; } .ds-btn-secondary svg { transition: translate 0.32s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-secondary:hover { background: #00b8ac; border-color: #00b8ac; color: #061329; } .ds-btn-secondary:hover svg { translate: 3px 0; } .ds-btn-secondary:focus-visible { outline: 3px solid #0e2a57; outline-offset: 3px; } .ds-btn-secondary:active { scale: 0.98; }"
+    },
+    {
+      "name": "Botão em fundo escuro",
+      "kind": "button",
+      "refersTo": "button-on-dark",
+      "description": "O principal sobre a cena ou sobre marinha.",
+      "html": "<div class=\"ds-dark\"><button class=\"ds-btn-dark\"><span>Conte seu projeto</span><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></button></div>",
+      "css": ".ds-dark { padding: 1.5rem; background: #061329; } .ds-btn-dark { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 3rem; padding: 0.625rem 1.25rem; border: 1px solid #ffffff; border-radius: 0.5rem; background: #ffffff; color: #061329; font: 560 1rem/1.2 'Libre Franklin', sans-serif; cursor: pointer; transition: background-color 0.22s, color 0.22s, border-color 0.22s, scale 0.12s; } .ds-btn-dark svg { transition: translate 0.32s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-dark:hover { background: #00b8ac; border-color: #00b8ac; color: #061329; } .ds-btn-dark:hover svg { translate: 3px 0; } .ds-btn-dark:focus-visible { outline: 3px solid #00b8ac; outline-offset: 3px; } .ds-btn-dark:active { scale: 0.98; }"
+    },
+    {
+      "name": "Link",
+      "kind": "custom",
+      "description": "Caminho secundário dentro do texto ou da lista.",
+      "html": "<a class=\"ds-link\" href=\"#\"><span>Conhecer a fábrica</span><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-link { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; color: #0e2a57; font: 560 1rem/1.4 'Libre Franklin', sans-serif; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; text-decoration-color: rgb(14 42 87 / 0.42); } .ds-link:hover { text-decoration-color: #00b8ac; text-decoration-thickness: 2px; } .ds-link:focus-visible { outline: 3px solid #0e2a57; outline-offset: 3px; }"
+    },
+    {
+      "name": "Cartão do menu",
+      "kind": "nav",
+      "refersTo": "menu-card",
+      "description": "Item do painel do cabeçalho, com o nó do produto.",
+      "html": "<a class=\"ds-menu-card\" href=\"#\"><span class=\"ds-menu-figure\"><i></i></span><span><small>Gestão condominial</small><b>SindÂncora</b><em>Reservas, encomendas, documentos e manutenção.</em></span></a>",
+      "css": ".ds-menu-card { display: flex; align-items: center; gap: 1rem; max-width: 24rem; min-height: 6rem; padding: 0.875rem 1rem; border: 1px solid #cfd9e4; border-radius: 0.75rem; background: #ffffff; color: #0e2a57; text-decoration: none; font: 400 0.875rem/1.4 B612, sans-serif; transition: background-color 0.2s, border-color 0.2s; } .ds-menu-card:hover { background: #f3f6f8; border-color: rgb(14 42 87 / 0.3); } .ds-menu-card:focus-visible { outline: 3px solid #0e2a57; outline-offset: 3px; } .ds-menu-figure { position: relative; flex: none; width: 3.5rem; height: 3.5rem; border-radius: 0.5rem; background: #f3f6f8; } .ds-menu-figure i { position: absolute; left: 50%; top: 50%; width: 0.75rem; height: 0.75rem; margin: -0.375rem; border-radius: 50%; background: #00b8ac; transition: scale 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-menu-card:hover i { scale: 1.35; } .ds-menu-card small, .ds-menu-card b, .ds-menu-card em { display: block; font-style: normal; } .ds-menu-card small { font-size: inherit; color: #00736c; } .ds-menu-card b { font: 600 1.0625rem/1.25 'Libre Franklin', sans-serif; } .ds-menu-card em { color: #465878; }"
+    },
+    {
+      "name": "Linhas",
+      "kind": "custom",
+      "description": "Lista em ficha técnica: nome à esquerda, texto à direita.",
+      "html": "<ul class=\"ds-rows\"><li><h3>Portaria e encomendas</h3><p>O que chega ao condomínio fica registrado, e o morador é avisado.</p></li><li><h3>Reservas</h3><p>Salão, churrasqueira e quadra com regras, pedido do morador e aprovação da gestão.</p></li></ul>",
+      "css": ".ds-rows { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #cfd9e4; color: #0e2a57; } .ds-rows li { display: grid; grid-template-columns: 3fr 5fr; gap: 2rem; padding: 1.375rem 0; border-top: 1px solid #cfd9e4; } .ds-rows h3 { margin: 0; font: 600 1.25rem/1.25 'Libre Franklin', sans-serif; letter-spacing: -0.012em; } .ds-rows p { margin: 0; color: #465878; font: 400 1rem/1.62 B612, sans-serif; }"
+    },
+    {
+      "name": "Célula do painel",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Campo do painel de contato: rótulo em cima, LED no canto e moldura teal no foco.",
+      "html": "<label class=\"ds-field\"><span>Seu nome</span><input type=\"text\"></label>",
+      "css": ".ds-field { position: relative; display: grid; max-width: 24rem; padding: 0.875rem 1.25rem 0.5rem; border: 1px solid #62749a; background: #0b2146; color: #b9c8de; font: 560 0.875rem/1.4 'Libre Franklin', sans-serif; } .ds-field::after { content: ''; position: absolute; top: 1.25rem; right: 1.25rem; width: 0.5rem; height: 0.5rem; border: 1px solid #62749a; border-radius: 50%; } .ds-field input { min-height: 2.75rem; border: 0; outline: none; background: transparent; color: #ffffff; caret-color: #00b8ac; font: 400 1.125rem/1.5 B612, sans-serif; } .ds-field:focus-within { background: #10305f; outline: 2px solid #00b8ac; outline-offset: -2px; }"
+    },
+    {
+      "name": "Lista de assuntos",
+      "kind": "input",
+      "refersTo": "topic-list",
+      "description": "O assunto do contato em lista suspensa, com um LED por opção.",
+      "html": "<div class=\"ds-topics\" role=\"listbox\" aria-label=\"Assunto\"><p>Produtos</p><div role=\"option\" aria-selected=\"true\" tabindex=\"0\"><i></i>SindÂncora</div><div role=\"option\" aria-selected=\"false\" tabindex=\"-1\"><i></i>ÂncoraSign</div></div>",
+      "css": ".ds-topics { width: 18rem; padding: 0.75rem; border: 1px solid #62749a; background: #061329; color: #ffffff; box-shadow: 0 1.5rem 3rem rgb(2 8 20 / 0.55); font: 400 1.0625rem/1.4 'B612', sans-serif; } .ds-topics p { margin: 0; padding: 0 0.5rem 0.25rem; color: #b9c8de; font: 560 0.875rem/1.4 'Libre Franklin', sans-serif; } .ds-topics [role=option] { display: flex; align-items: center; gap: 0.75rem; min-height: 2.25rem; padding: 0.1875rem 0.5rem; border-radius: 0.5rem; cursor: pointer; } .ds-topics i { width: 0.5rem; height: 0.5rem; border: 1px solid #62749a; border-radius: 50%; } .ds-topics [aria-selected=true] i { border-color: #00b8ac; background: #00b8ac; } .ds-topics [role=option]:hover { background: #10305f; } .ds-topics [role=option]:focus-visible { outline: none; background: #10305f; box-shadow: inset 0 0 0 2px #00b8ac; }"
+    },
+    {
+      "name": "Estado",
+      "kind": "chip",
+      "description": "Ponto de estado com texto: teal para disponível, terra para em breve.",
+      "html": "<p class=\"ds-state\">Disponível</p><p class=\"ds-state ds-state-soon\">Em breve</p>",
+      "css": ".ds-state { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.5rem; color: #0e2a57; font: 400 0.875rem/1.3 B612, sans-serif; } .ds-state::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #00b8ac; } .ds-state-soon::before { background: #793a35; }"
+    },
+    {
+      "name": "Aviso de cookies",
+      "kind": "custom",
+      "refersTo": "consent-bar",
+      "description": "Pergunta no pé da tela, com duas respostas do mesmo peso e chaves para escolher por categoria.",
+      "html": "<div class=\"ds-consent\"><p><strong>Podemos medir a sua visita?</strong> Com o seu sim, o Google Analytics conta as visitas.</p><label><span>Medição</span><input type=\"checkbox\" role=\"switch\" checked></label><div><button>Recusar</button><button>Aceitar</button></div></div>",
+      "css": ".ds-consent { display: grid; gap: 0.875rem; padding: 1rem; border-top: 1px solid #62749a; background: #061329; color: #b9c8de; font: 400 0.875rem/1.5 B612, sans-serif; } .ds-consent p { margin: 0; } .ds-consent strong { color: #ffffff; font: 600 1rem/1.5 'Libre Franklin', sans-serif; } .ds-consent label { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; border: 1px solid #62749a; background: #0b2146; color: #ffffff; cursor: pointer; } .ds-consent input { appearance: none; position: relative; width: 3rem; height: 1.75rem; margin: 0; border: 1px solid #62749a; border-radius: 0.5rem; background: #061329; } .ds-consent input::before { content: ''; position: absolute; inset: 0.25rem auto 0.25rem 0.25rem; width: 1.125rem; border-radius: 0.25rem; background: #b9c8de; transition: translate 0.25s; } .ds-consent input:checked { border-color: #00b8ac; background: #00b8ac; } .ds-consent input:checked::before { translate: 1.125rem 0; background: #061329; } .ds-consent div { display: flex; gap: 0.75rem; } .ds-consent button { flex: 1; min-height: 3rem; border: 1px solid #b9c8de; border-radius: 0.5rem; background: transparent; color: #ffffff; font: 560 1rem/1.25 'Libre Franklin', sans-serif; } .ds-consent :focus-visible { outline: 3px solid #00b8ac; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A sala e o projeto dela",
+    "overview": "O site é uma sala de data center vista em três estados: acesa, em desenho técnico e em uso. A mesma câmera serve ao render, ao desenho e à cena ao vivo, então uma imagem vira a outra no lugar. É uma empresa de engenharia mostrando onde trabalha e como projeta, antes de mostrar o que vende.\n\nA página fala baixo e escreve grande. Títulos grandes e curtos, em seminegrito, texto de painel técnico, fios finos no lugar de cartões e muito ar entre um assunto e outro. O tom é de quem opera sistema crítico: direto, específico, com humor quando algo dá errado, como na 404.",
+    "keyCharacteristics": [
+      "Uma cena em tela cheia por capítulo, com o texto por cima dela e a rolagem sempre livre.",
+      "Marinha profunda e branco. O teal aparece em pontos, traços e estados.",
+      "Título grande em seminegrito contra corpo de painel de aeronave.",
+      "Listas em linhas, como ficha técnica, em vez de mosaico de cartões.",
+      "Telas reais de produto em tamanho legível."
+    ],
+    "rules": [
+      {
+        "name": "The Signal Rule",
+        "body": "Teal só marca estado ou ação. Se ele não responde a \"o que está ativo aqui?\", sai.",
+        "section": "colors"
+      },
+      {
+        "name": "The Unreleased Node Rule",
+        "body": "Terra na interface quer dizer uma coisa: este produto ainda não está disponível.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sky Rule",
+        "body": "O nome gigante em branco só fica sobre o degradê de céu (`--sky`), que garante 3:1 no terço de cima. Abaixo da metade dele o texto é marinho.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Weights Rule",
+        "body": "Só existem dois pesos de destaque: `--weight-title` (600) para títulos e nomes, `--weight-label` (560) para botões, abas e rótulos. O texto corrido fica em 400. O destaque vem do tamanho, não de mais negrito.",
+        "section": "typography"
+      },
+      {
+        "name": "The Name-as-Billboard Rule",
+        "body": "Nas páginas de produto e na da ÂncoraHUB o nome ocupa a largura inteira do conteúdo, e a tela real ou a âncora passa por cima dele. O título da página vem logo abaixo, em `heading`, e diz o que o produto é com as palavras de quem procura. O nome gigante é cartaz; quem conta para o leitor de tela e para o buscador é o título.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Títulos em frase comum, com ponto final quando são frase. Não há linha de apoio em maiúsculas acima do título.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Sheet Rule",
+        "body": "Sombra é só do que abre por cima da página e some depois. Cartões, botões e telas não têm. Contorno de 1px ou troca de superfície fazem a separação.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** começar uma seção nova pela grade de 12 colunas e escolher `--a` entre os valores já usados.",
+      "**Do** mostrar a tela real do produto antes de descrevê-lo.",
+      "**Do** dizer no texto alternativo que a sala e o robô são ilustração 3D.",
+      "**Do** deixar tudo visível e utilizável com movimento reduzido e sem JavaScript.",
+      "**Do** manter 44px de alvo de toque e 4,5:1 de contraste em texto.",
+      "**Do** tocar animação automática uma vez só, com botão para pular.",
+      "**Do** abrir a página já no lugar certo ao voltar e avançar. Rolagem suave é só para link dentro da página."
+    ],
+    "donts": [
+      "**Don't** redesenhar os logotipos. Em fundo escuro, use a placa branca ou o arquivo claro.",
+      "**Don't** usar teal como texto em fundo claro nem como brilho decorativo.",
+      "**Don't** usar negrito acima de 600.",
+      "**Don't** montar mosaico de cartões iguais: use linhas.",
+      "**Don't** pôr legenda embaixo de imagem nem linha de apoio em maiúsculas acima de título.",
+      "**Don't** publicar número além de +30 condomínios implantados e +5.000 unidades atendidas, nem prazo, SLA ou certificação sem prova.",
+      "**Don't** escrever \"revolucionário\", \"próxima geração\" ou frase parecida."
+    ]
+  }
+}
