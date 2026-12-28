@@ -4,7 +4,7 @@ Atualizado em 28/12/2026. Este documento registra o estado do projeto para a pr�
 
 ## Onde estamos
 
-O site foi refeito do zero na branch `redesign/site-2027`, criada a partir da `main` (`f21399a`). O Junior viu a prévia, aprovou os textos e autorizou commit, push e publicação em 28/12/2026.
+O site novo está no ar em `https://serratech.tec.br` desde 28/12/2026 (pull request 19). Foi refeito do zero na branch `redesign/site-2027` e substituiu a versão de outubro, com a aprovação do Junior.
 
 Prévia local, com a mesma imagem de produção: `npm run preview` e abrir http://localhost:8090. `/?intro` repete a abertura e qualquer endereço que não existe mostra a 404.
 
@@ -23,8 +23,8 @@ Prévia local, com a mesma imagem de produção: `npm run preview` e abrir http:
 - [x] Aprovação do Junior na prévia e nos textos novos
 - [x] Envio do formulário, Turnstile e Google Analytics criados nos serviços
 - [x] Aviso de cookies com medição só depois do sim
-- [ ] Commit, push e merge
-- [ ] Deploy no Coolify e conferência no domínio público
+- [x] Commit, push e merge
+- [x] Deploy no Coolify e conferência no domínio público
 - [ ] Pixel da Meta (falta o Junior aceitar os termos da Meta)
 - [ ] Foto real da infraestrutura e da equipe
 
@@ -60,6 +60,9 @@ Terceira leva, depois da aprovação:
 2. **Turnstile:** widget "Site serratech.tec.br - contato", modo Managed, só para `serratech.tec.br`. Sem as chaves o formulário funciona, só com os limites por endereço.
 3. **Google Analytics:** propriedade "Site Serratech", fluxo `G-GFRYMZW2EX`. Retenção de 14 meses, `generate_lead` como evento principal, dimensão "Assunto do contato" e contagem por histórico de navegação desligada (o site conta as trocas de página).
 4. **Pixel da Meta:** o código está pronto e testado com um número falso. Quando o conjunto de dados existir no portfólio "Serratech Soluções Digitais", o número entra em `src/content/site.ts` (`pixelId`) ou em `NEXT_PUBLIC_META_PIXEL_ID`.
+5. **Deploy:** é manual, pelo botão do Coolify. O webhook do GitHub ainda aponta para um servidor antigo e não dispara nada. A imagem anterior fica guardada para voltar atrás; as variáveis `VITE_*` são do site antigo e só servem a esse retorno.
+6. **Endereços:** `www.serratech.tec.br` e `ancorahub.com.br` levam ao site com 301, por regras próprias no proxy do Coolify. A raiz do `ancorahub.com.br` cai em `/ancora`. Continuam no endereço antigo `/privacidade-app-sindancora` e `/exclusao-de-dados-app-sindancora`, porque a ficha do SindÂncora na Google Play aponta para elas, e a `/api`, por causa dos links de cancelamento de demonstração já enviados.
+7. **Google e Meta:** sitemap lido pelo Search Console em 28/12/2026, indexação pedida para nove páginas, Search Console ligado ao Analytics e cartões das páginas lidos pelo depurador do Facebook.
 
 Senha e chave secreta ficam só no Coolify e no cofre do Junior, nunca no repositório, que é público.
 
@@ -88,13 +91,12 @@ Senha e chave secreta ficam só no Coolify e no cofre do Junior, nunca no reposi
 
 ## Pendências fora do código
 
-1. `https://www.serratech.tec.br` responde com redirecionamento temporário (302), feito no proxy do Coolify. Para o Google, o certo é o permanente (301).
-2. `ancorahub.com.br` passa a levar para `https://serratech.tec.br/ancora` (decisão do Junior). As páginas `/privacidade-app-sindancora` e `/exclusao-de-dados-app-sindancora` continuam no endereço antigo, porque a ficha do SindÂncora na Google Play aponta para elas.
-3. Search Console: reenviar o sitemap e acompanhar a troca das páginas antigas. Na Meta, passar as páginas no depurador de compartilhamento para trocar as prévias antigas.
-4. Revisão de Cloudflare e Traefik marcada para 20/12, sem registro de que foi feita.
-5. Decidir o destino dos arquivos antigos de `public/` que o site novo não usa (fontes, fotos de banco de imagem e capturas antigas).
-6. A Cloudflare acrescenta ao `robots.txt` bloqueios para robôs de IA, entre eles o da Meta AI. O Junior decidiu deixar assim. Google e prévias do Facebook, do WhatsApp e do LinkedIn não são afetados.
-7. As páginas de planos continuam no ar nos domínios dos próprios produtos, e a Âncora Line mantém os pacotes dela. Este projeto só deixou de apontar para elas.
+1. Pedir a indexação de `/contato` e `/portal-cliente` no Search Console: a cota do dia acabou nas outras nove. As duas já estão no sitemap.
+2. Na Meta: criar o conjunto de dados do Pixel e verificar o domínio `serratech.tec.br` no Gerenciador de Negócios antes de anunciar.
+3. Revisão de Cloudflare e Traefik marcada para 20/12, sem registro de que foi feita.
+4. Decidir o destino dos arquivos antigos de `public/` que o site novo não usa (fontes, fotos de banco de imagem e capturas antigas).
+5. A Cloudflare acrescenta ao `robots.txt` bloqueios para robôs de IA, entre eles o da Meta AI. O Junior decidiu deixar assim. Google e prévias do Facebook, do WhatsApp e do LinkedIn não são afetados.
+6. As páginas de planos continuam no ar nos domínios dos próprios produtos, e a Âncora Line mantém os pacotes dela. Este projeto só deixou de apontar para elas.
 
 ## Material local
 
