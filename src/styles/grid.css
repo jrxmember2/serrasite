@@ -1,0 +1,14 @@
+/* Uma grade só, de 12 colunas, para o site inteiro: a coluna em que um bloco começa continua no bloco seguinte.
+   --a diz quantas colunas o primeiro lado ocupa; o segundo fica com o resto. No celular, um embaixo do outro. */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 2.5rem; }
+@media (width >= 64rem) {
+  .cols { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2rem; align-items: start; }
+  .cols > :first-child { grid-column: 1 / span var(--a, 5); }
+  .cols > :last-child { grid-column: calc(var(--a, 5) + 1) / -1; }
+
+  /* Listas de título e texto usam as mesmas linhas da grade: três colunas para o título, o resto para o texto. */
+  .cols > :is(.rows, dl), .cols > .rows > li, .cols > dl > div { display: grid; grid-template-columns: subgrid; row-gap: 0; }
+  .cols > .rows > li, .cols > dl > div { grid-column: 1 / -1; }
+  .cols > .rows > li > :first-child, .cols > dl > div > dt { grid-column: span 3; }
+  .cols > .rows > li > :last-child, .cols > dl > div > dd { grid-column: 4 / -1; }
+}

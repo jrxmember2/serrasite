@@ -1,0 +1,29 @@
+# Prévia local, com a mesma imagem que vai para produção:
+#   npm run preview   ->   site em http://localhost:8090, caixa de entrada de teste em http://localhost:8025
+#
+# O formulário entrega nessa caixa de teste e nada sai do computador. Com SMTP_HOST e os outros valores no .env,
+# a prévia passa a enviar de verdade. As chaves do Turnstile abaixo são as públicas de teste da Cloudflare.
+name: serratech-previa
+services:
+  site:
+    build: .
+    image: serratech-site:previa
+    container_name: serratech-previa
+    ports:
+      - "127.0.0.1:8090:80"
+    environment:
+      SMTP_HOST: ${SMTP_HOST:-correio}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_SECURITY: ${SMTP_SECURITY:-none}
+      TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-1x00000000000000000000AA}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-1x0000000000000000000000000000000AA}
+    depends_on:
+      - correio
+
+  correio:
+    image: axllent/mailpit:v1.35.1
+    container_name: serratech-previa-correio
+    ports:
+      - "127.0.0.1:8025:8025"

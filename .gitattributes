@@ -1,0 +1,2 @@
+# Scripts que rodam no Linux da imagem: com CRLF eles não abrem.
+*.sh text eol=lf

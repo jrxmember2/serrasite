@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+@import '../styles/grid.css' layer(components);
+@import '../styles/components.css' layer(components);
+@import '../styles/header.css' layer(components);
+@import '../styles/intro.css' layer(components);
+@import '../styles/home.css' layer(components);
+@import '../styles/pages.css' layer(components);
+@import '../styles/missing.css' layer(components);
+@import '../styles/consent.css' layer(components);
+
+/* =========================================================================
+   Tokens (Tailwind v4, CSS-first)
+   Marinha e teal saem do logotipo da Serratech; o marrom, do nó da ÂncoraHUB.
+   ========================================================================= */
+@theme {
+  --font-title: var(--font-franklin), 'Franklin Gothic Medium', 'Arial Narrow', sans-serif;
+  --font-body: var(--font-b612), 'Segoe UI', Tahoma, sans-serif;
+
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ice: #f3f6f8;      /* superfície fria das seções claras */
+  --color-steel: #dfe7ee;    /* palco da ÂncoraHUB */
+  --color-line: #cfd9e4;     /* fio em superfície clara */
+  --color-ink: #0e2a57;      /* marinha do logotipo: texto e ação */
+  --color-slate: #465878;    /* texto secundário em claro (6,6:1 no ice) */
+  --color-navy: #0b2146;     /* superfície escura */
+  --color-night: #061329;    /* abertura e rodapé */
+  --color-mist: #b9c8de;     /* texto secundário em escuro (9,4:1 no navy) */
+  --color-wire: #28426d;     /* fio em superfície escura */
+  --color-teal: #00b8ac;     /* sinal de estado e de ação; nunca texto em claro */
+  --color-teal-deep: #00736c;/* o teal quando precisa ser lido em claro (5,3:1) */
+  --color-terra: #793a35;    /* só para o nó que ainda não foi lançado */
+
+  --text-*: initial;
+  --text-note: 0.875rem;
+  --text-note--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.62;
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.32vw, 1.25rem);
+  --text-lead--line-height: 1.55;
+  --text-sub: 1.25rem;
+  --text-sub--line-height: 1.25;
+  --text-sub--letter-spacing: -0.012em;
+  --text-heading: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --text-heading--line-height: 1.1;
+  --text-heading--letter-spacing: -0.02em;
+  --text-title: clamp(2.125rem, 1.4rem + 2.9vw, 3.75rem);
+  --text-title--line-height: 1;
+  --text-title--letter-spacing: -0.03em;
+  /* Título das páginas internas: um degrau abaixo da abertura, porque as frases são mais longas. */
+  --text-page: clamp(2.5rem, 1.25rem + 5vw, 5.25rem);
+  --text-page--line-height: 0.96;
+  --text-page--letter-spacing: -0.033em;
+  /* Só a abertura da home. */
+  --text-display: clamp(2.875rem, 0.9rem + 7.5vw, 8rem);
+  --text-display--line-height: 0.9;
+  --text-display--letter-spacing: -0.04em;
+
+  --radius-control: 0.5rem;
+  --radius-screen: 0.75rem;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+  --breakpoint-*: initial;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+}
+
+:root {
+  --header: 4rem;
+  /* Anel de foco: marinho nos fundos claros e teal nos escuros, sempre acima de 3:1. */
+  --ring: var(--color-ink);
+  /* Dois pesos para o site inteiro: títulos e controles. O texto corrido fica sempre em 400. */
+  --weight-title: 600;
+  --weight-label: 560;
+  --gutter: clamp(1.25rem, 4.2vw, 4rem);
+  --section: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  /* Céu do ÂncoraHUB. O terço de cima segura letras brancas com 3:1; daí para baixo o texto é marinho. */
+  --sky: linear-gradient(#647ea4, #7890b3 34%, #a9bbd2 54%, var(--color-steel) 76%, #eef3f7);
+}
+@media (width >= 64rem) {
+  :root { --header: 4.5rem; }
+}
+
+@layer base {
+  html {
+    /* Tudo é medido em rem: no monitor ultralargo a página cresce inteira, sem esticar o texto. */
+    font-size: clamp(100%, 0.82rem + 0.2vw, 125%);
+    scroll-padding-top: var(--header);
+    /* Na home, quem recebe o foco não pode parar atrás da barra de estágios. */
+    &:has(.stages:not([data-hidden])) { scroll-padding-bottom: 3.5rem; }
+    scrollbar-color: var(--color-slate) transparent;
+    -webkit-text-size-adjust: 100%;
+    background: var(--color-night);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-title);
+    font-weight: var(--weight-title);
+    text-wrap: balance;
+  }
+  p, dd, li { text-wrap: pretty; }
+  a, button, summary, select, input, textarea { -webkit-tap-highlight-color: transparent; }
+  button, summary { cursor: pointer; }
+  img { height: auto; }
+  ::selection { background: var(--color-teal); color: var(--color-night); }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+  [tabindex='-1']:focus-visible { outline: none; }
+  input, textarea, select { caret-color: var(--color-teal-deep); }
+}
+
+@utility wrap {
+  width: min(100% - 2 * var(--gutter), 86rem);
+  margin-inline: auto;
+}

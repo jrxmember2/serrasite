@@ -1,26 +1,37 @@
 {
   "name": "serratech-site",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "npm run build:client && npm run build:ssr && node scripts/prerender.mjs",
-    "build:client": "vite build",
-    "build:ssr": "vite build --ssr src/entry-server.jsx --outDir dist-ssr",
+    "dev": "next dev",
+    "build": "next build && node scripts/postbuild.mjs",
+    "typecheck": "tsc --noEmit",
+    "preview": "docker compose -f compose.preview.yaml up --build -d",
     "dev:ancoraline": "vite --config vite.ancoraline.config.js",
     "build:ancoraline": "vite build --config vite.ancoraline.config.js",
     "preview:ancoraline": "vite preview --config vite.ancoraline.config.js",
-    "preview": "vite preview --host 0.0.0.0 --port 4173"
+    "cartoes": "node scripts/cartoes.mjs"
   },
   "dependencies": {
-    "gsap": "^3.15.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-router-dom": "^6.30.1"
+    "@react-three/fiber": "^9.8.2",
+    "gsap": "^3.15.1",
+    "motion": "^15.0.3",
+    "next": "^16.5.3",
+    "nodemailer": "^11.4.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.182.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.4.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.182.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
     "vite": "^5.4.19"
   }
 }
