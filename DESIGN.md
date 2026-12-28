@@ -273,7 +273,7 @@ O logotipo original em tamanho grande. Cada nó é uma aba, o anel de seleção 
 Três trechos fixos no rodapé da home, com traço de 2px que se preenche conforme a rolagem. Cada um salta para o capítulo e some depois da ÂncoraHUB.
 
 ### Aviso de cookies
-Ocupa o lugar da barra de estágios até a pessoa responder: mesma chapa em noite, da largura da tela, com o conteúdo alinhado ao cabeçalho. É uma pergunta curta com duas respostas do mesmo peso, "Recusar" e "Aceitar", as duas em botão secundário. As opções abrem na própria barra, em células de marinha com chave liga e desliga; a chave acende em teal. Não escurece a página, não prende o foco e entra só depois da abertura. Na home, o texto da abertura sobe para os botões continuarem à vista.
+Ocupa o lugar da barra de estágios até a pessoa responder: mesma chapa em noite, da largura da tela, com o conteúdo alinhado ao cabeçalho. O texto é curto e comum: diz que o site usa cookies e coleta alguns dados, sem citar fornecedor, que fica na política. São duas respostas do mesmo peso, "Recusar" e "Aceitar", as duas em botão secundário. As opções abrem na própria barra, em células de marinha com chave liga e desliga; a chave acende em teal. Não escurece a página, não prende o foco e entra só depois da abertura. Na home, o texto da abertura sobe para os botões continuarem à vista.
 
 ### Fechamento da home
 A escala se inverte: o título da seção usa o tamanho de subtítulo e as duas formas de trabalho aparecem no tamanho de título, uma por linha, com fio entre elas. O botão vem no fim da leitura, alinhado à coluna dos nomes. É a única seção com essa composição.

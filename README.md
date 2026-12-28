@@ -97,6 +97,7 @@ Sem `SMTP_HOST`, o formulário avisa que não conseguiu enviar e oferece o Whats
 
 O Google Analytics (propriedade "Site Serratech", `G-GFRYMZW2EX`) e o Pixel da Meta só são baixados depois do sim no aviso de cookies. O código está em `src/lib/tracking.ts` e o aviso em `src/components/Consent.tsx`.
 
+- O aviso é curto e comum e não cita Google nem Meta. Quem recebe os dados aparece na Política de Cookies.
 - A resposta fica no navegador da pessoa por 12 meses. "Preferências de cookies", no rodapé, reabre a pergunta.
 - Fora de `serratech.tec.br` o aviso funciona e nada é enviado: a prévia não conta visita.
 - Eventos: visitas por página, `generate_lead` (mensagem enviada, com o assunto) e `contact` (clique no WhatsApp ou no e-mail). Nome, e-mail, telefone e mensagem nunca vão junto.

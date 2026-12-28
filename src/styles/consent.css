@@ -7,7 +7,7 @@
 }
 html.ask:not(.intro-on) .consent[data-ready] { translate: none; visibility: visible; transition: translate 0.5s var(--ease-out-expo), visibility 0s; }
 .consent-grid { display: grid; gap: 0.875rem; padding-block: 1rem; }
-.consent-text { max-width: 47rem; font-size: var(--text-note); line-height: 1.5; }
+.consent-text { max-width: 60rem; font-size: var(--text-note); line-height: 1.5; text-wrap: balance; }
 .consent-text strong { font-family: var(--font-title); font-weight: var(--weight-title); font-size: 1rem; color: var(--color-white); }
 .consent-text a { color: var(--color-white); text-decoration: underline; text-underline-offset: 0.25em; }
 .consent-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
@@ -39,6 +39,7 @@ html.ask .footer { padding-bottom: calc(var(--ask) + 1rem); }
 }
 
 @media (width < 48rem) {
+  .consent-actions .btn { padding-inline: 0.75rem; }
   .consent-actions .btn:not([data-kind]) { flex-basis: 100%; }
 }
 @media (width >= 48rem) {

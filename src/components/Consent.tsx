@@ -78,7 +78,7 @@ export function Consent() {
     >
       <div className="wrap consent-grid">
         <p className="consent-text">
-          <strong>{consent.title}</strong> {consent.text} <Link href="/legal/politica-de-cookies">Política de cookies</Link>
+          <strong>{consent.title}</strong> {consent.text} Saiba mais na <Link href="/legal/politica-de-cookies">Política de cookies</Link>.
         </p>
         {detail && (
           <ul className="consent-list">
