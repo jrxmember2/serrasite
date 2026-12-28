@@ -119,7 +119,7 @@ export const seoByPath: Record<string, Entry> = {
   '/legal/politica-de-cookies': {
     title: 'Política de Cookies | Serratech',
     description:
-      'Quais cookies o site da Serratech usa, para que servem, por quanto tempo ficam e como mudar a sua escolha. A medição só acontece com autorização.',
+      'Quais cookies o site da Serratech usa, para que servem, por quanto tempo ficam e como mudar a sua escolha. Os de estatística só entram com a sua autorização.',
     label: 'Política de Cookies',
     noindex: true,
   },

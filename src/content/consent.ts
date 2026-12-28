@@ -1,12 +1,10 @@
 import { siteConfig } from './site';
 
-/* O aviso de cookies. Diz quem recebe os dados e o que acontece com cada resposta. A lista completa está em cookies.ts. */
+/* O aviso de cookies: curto e comum, sem citar fornecedor. Quem recebe os dados, e por quanto tempo, está em cookies.ts. */
 export const consent = {
-  title: 'Podemos medir a sua visita?',
-  text: siteConfig.pixelId
-    ? 'Com o seu sim, o Google Analytics conta as visitas e o Pixel da Meta mede os anúncios. Sem ele, nada disso é carregado.'
-    : 'Com o seu sim, o Google Analytics conta as visitas e mostra o que funciona no site. Sem ele, nada é carregado.',
+  title: 'Este site usa cookies.',
+  text: `Coletamos alguns dados de navegação para melhorar a sua experiência${siteConfig.pixelId ? ' e os nossos anúncios' : ''}.`,
   required: { name: 'Necessários', text: 'Protegem o formulário e lembram as suas escolhas. Sempre ligados.' },
-  analytics: { name: 'Medição', text: 'Google Analytics: visitas, de onde vieram e contatos enviados.' },
-  ads: { name: 'Publicidade', text: 'Pixel da Meta: quais anúncios trazem visitas e contatos.' },
+  analytics: { name: 'Estatísticas', text: 'Ajudam a entender como o site é usado.' },
+  ads: { name: 'Publicidade', text: 'Ajudam a mostrar os nossos anúncios e a saber quais funcionam.' },
 };

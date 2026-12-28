@@ -9,7 +9,7 @@ export const cookiePolicy: Policy = {
   title: 'Política de Cookies',
   updatedAt: '28 de dezembro de 2026',
   version: '1.0',
-  summary: `O que este site guarda no seu navegador, para que serve, por quanto tempo fica e como você muda de ideia. Cookies de medição ${ads ? 'e de publicidade ' : ''}só entram com a sua autorização.`,
+  summary: `O que este site guarda no seu navegador, para que serve, por quanto tempo fica e como você muda de ideia. Cookies de estatística ${ads ? 'e de publicidade ' : ''}só entram com a sua autorização.`,
   scopeNote:
     'Vale para o site serratech.tec.br. SindÂncora, ÂncoraSign, MyProcess e Âncora Line têm endereço próprio e usam cookies conforme as regras de cada um.',
   highlights: [
@@ -74,8 +74,8 @@ export const cookiePolicy: Policy = {
       ],
     },
     {
-      id: 'medicao',
-      title: 'Medição, com a sua autorização',
+      id: 'estatisticas',
+      title: 'Estatísticas, com a sua autorização',
       blocks: [
         {
           type: 'p',
@@ -134,7 +134,7 @@ export const cookiePolicy: Policy = {
       blocks: [
         {
           type: 'p',
-          text: 'O aviso aparece na primeira visita e a sua resposta vale por 12 meses. Para mudar antes disso, use o botão abaixo ou o link "Preferências de cookies", no rodapé. Quando você retira a autorização, a medição para na hora e os cookies dela são apagados deste navegador. O que já foi registrado fica guardado pelo prazo informado acima.',
+          text: 'O aviso aparece na primeira visita e a sua resposta vale por 12 meses. Para mudar antes disso, use o botão abaixo ou o link "Preferências de cookies", no rodapé. Quando você retira a autorização, a coleta para na hora e esses cookies são apagados deste navegador. O que já foi registrado fica guardado pelo prazo informado acima.',
         },
         { type: 'consent', label: 'Abrir as preferências' },
       ],
@@ -189,7 +189,7 @@ export const cookiePolicy: Policy = {
       blocks: [
         {
           type: 'p',
-          text: `Esta política segue a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018). A base legal da medição ${ads ? 'e da publicidade ' : ''}é o seu consentimento (art. 7º, I). Para saber mais ou exercer os seus direitos, fale com o nosso encarregado pelo tratamento de dados pessoais:`,
+          text: `Esta política segue a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018). A base legal dos cookies de estatística ${ads ? 'e de publicidade ' : ''}é o seu consentimento (art. 7º, I). Para saber mais ou exercer os seus direitos, fale com o nosso encarregado pelo tratamento de dados pessoais:`,
         },
         { type: 'contact' },
       ],
