@@ -22,6 +22,7 @@ COPY --from=build /app/out /usr/share/nginx/html
 EXPOSE 80
 
 # A publicação é automática a cada push na main. O Coolify só aposenta a versão no ar depois que a nova passa aqui.
-HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 CMD wget -q -O /dev/null http://127.0.0.1/ || exit 1
+# O intervalo curto encurta também a troca, quando as duas versões atendem juntas.
+HEALTHCHECK --interval=5s --timeout=5s --start-period=20s --retries=6 CMD wget -q -O /dev/null http://127.0.0.1/ || exit 1
 
 CMD ["nginx", "-g", "daemon off;"]
