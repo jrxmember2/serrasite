@@ -106,6 +106,8 @@ O Google Analytics (propriedade "Site Serratech", `G-GFRYMZW2EX`) e o Pixel da M
 
 ## Publicação
 
+É automática: um push na `main` do GitHub avisa o Coolify, que gera a imagem e troca a versão no ar. A versão antiga só sai depois que a nova passa na checagem de saúde do `Dockerfile`. Se a imagem não montar ou a página inicial não responder, o site continua na versão anterior e a falha é avisada no Telegram. Se todos os commits do push tiverem `[skip cd]` na mensagem, nada é publicado. A Âncora Line usa este mesmo repositório, mas a publicação dela continua manual.
+
 O Coolify gera a imagem a partir do `Dockerfile` da raiz. O contêiner escuta na porta 80 e o TLS termina no proxy. O `nginx.conf` cuida de `www` para o domínio raiz, barra final, 404 de verdade, cache e cabeçalhos de segurança, e leva `/api/contato` ao serviço do formulário.
 
 As páginas saem com `no-transform` no `Cache-Control`. Sem isso, a proteção de e-mail da Cloudflare troca os endereços no HTML e o React acusa diferença. Como a Cloudflare também deixa de comprimir, o gzip é do nginx.
