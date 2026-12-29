@@ -8,6 +8,7 @@ import { siteConfig } from '@/content/site';
 
 function Block({ block }: { block: PolicyBlock }) {
   if (block.type === 'p') return <p>{block.text}</p>;
+  if (block.type === 'link') return <TextLink href={block.href}>{block.label}</TextLink>;
   if (block.type === 'consent') {
     return (
       <ConsentButton className="btn" data-kind="secondary">

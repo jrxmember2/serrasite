@@ -19,7 +19,7 @@ const ads = Boolean(siteConfig.pixelId);
 
 export const privacyPolicy: Policy = {
   updatedAt: '28 de dezembro de 2026',
-  version: '1.2',
+  version: '1.3',
   scopeNote:
     'Os aplicativos Android publicados na Google Play têm política própria, informada na ficha de cada um: o do escritório Rebeca Medina Advocacia e o do SindÂncora. Este documento não se aplica a eles.',
   summary:
@@ -300,7 +300,7 @@ export const privacyPolicy: Policy = {
             },
             {
               term: 'Medição de visitas',
-              detail: 'O registro de cada visita fica no Google Analytics por até 14 meses.',
+              detail: `O registro de cada visita fica no Google Analytics por até 14 meses${ads ? ' e na Meta por até 2 anos' : ''}.`,
             },
             {
               term: 'Documentos fiscais e contábeis',

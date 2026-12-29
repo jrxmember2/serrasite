@@ -17,8 +17,9 @@ export const siteConfig = {
   instagramUrl: clean(process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? 'https://www.instagram.com/ancorahub.serratech/'),
   // Propriedade "Site Serratech" do Google Analytics. O código é público e só entra em uso depois do sim da pessoa.
   measurementId: 'G-GFRYMZW2EX',
-  // Pixel da Meta. Em branco, ele não existe: o aviso e as políticas também deixam de falar em publicidade.
-  pixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID || '',
+  // Pixel da Meta, conjunto de dados "Site Serratech". A variável troca o número. Em branco, o Pixel some do site,
+  // e o aviso e as políticas deixam de falar em publicidade.
+  pixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID ?? '1357260046530257',
 };
 
 export const playStoreUrl =
