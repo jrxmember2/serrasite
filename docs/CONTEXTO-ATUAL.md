@@ -92,7 +92,7 @@ Senha e chave secreta ficam só no Coolify e no cofre do Junior, nunca no reposi
 ## Pendências fora do código
 
 1. Pedir a indexação de `/contato` e `/portal-cliente` no Search Console: a cota do dia acabou nas outras nove. As duas já estão no sitemap.
-2. Na Meta, antes de anunciar: verificar o domínio `serratech.tec.br` no Gerenciador de Negócios e criar a conta de anúncios, com o conjunto de dados ligado a ela.
+2. Na Meta, antes de anunciar: ligar o conjunto de dados "Site Serratech" à conta de anúncios, que já foi criada. O domínio `serratech.tec.br` foi verificado em 29/12/2026, por um registro TXT na Cloudflare que não deve ser apagado.
 3. Revisão de Cloudflare e Traefik marcada para 20/12, sem registro de que foi feita.
 4. Decidir o destino dos arquivos antigos de `public/` que o site novo não usa (fontes, fotos de banco de imagem e capturas antigas).
 5. A Cloudflare acrescenta ao `robots.txt` bloqueios para robôs de IA, entre eles o da Meta AI. O Junior decidiu deixar assim. Google e prévias do Facebook, do WhatsApp e do LinkedIn não são afetados.
