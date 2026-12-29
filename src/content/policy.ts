@@ -1,5 +1,6 @@
 export type PolicyBlock =
   | { type: 'p'; text: string }
+  | { type: 'link'; label: string; href: string }
   | { type: 'list'; items: string[] }
   | { type: 'steps'; items: string[] }
   | { type: 'defs'; items: { term: string; detail: string }[] }

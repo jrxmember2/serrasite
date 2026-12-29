@@ -8,7 +8,7 @@ const ads = Boolean(siteConfig.pixelId);
 export const cookiePolicy: Policy = {
   title: 'Política de Cookies',
   updatedAt: '28 de dezembro de 2026',
-  version: '1.0',
+  version: '1.1',
   summary: `O que este site guarda no seu navegador, para que serve, por quanto tempo fica e como você muda de ideia. Cookies de estatística ${ads ? 'e de publicidade ' : ''}só entram com a sua autorização.`,
   scopeNote:
     'Vale para o site serratech.tec.br. SindÂncora, ÂncoraSign, MyProcess e Âncora Line têm endereço próprio e usam cookies conforme as regras de cada um.',
@@ -108,7 +108,7 @@ export const cookiePolicy: Policy = {
             blocks: [
               {
                 type: 'p' as const,
-                text: 'Usamos o Pixel da Meta para saber se um anúncio no Instagram ou no Facebook trouxe você até aqui e se a visita virou contato. A Meta também pode usar essa informação para mostrar anúncios da Serratech a quem já esteve no site.',
+                text: 'Usamos o Pixel da Meta para saber se um anúncio no Instagram ou no Facebook trouxe você até aqui e se a visita virou contato. A Meta também pode juntar essa informação com a que recebe de outros sites e aplicativos para medir e escolher os anúncios que mostra, inclusive os da Serratech para quem já esteve aqui.',
               },
               {
                 type: 'defs' as const,
@@ -116,13 +116,21 @@ export const cookiePolicy: Policy = {
                   { term: '_fbp', detail: 'Cookie gravado neste site pelo Pixel da Meta. Distingue um navegador de outro. Dura 90 dias.' },
                   {
                     term: '_fbc',
-                    detail: 'Cookie gravado neste site pelo Pixel da Meta, só quando você chega por um anúncio. Guarda qual foi o clique. Dura 90 dias.',
+                    detail: 'Cookie gravado neste site pelo Pixel da Meta, só quando você chega por um link do Facebook ou do Instagram. Guarda qual foi o clique. Dura 90 dias.',
+                  },
+                  {
+                    term: 'multiFbc',
+                    detail: 'Armazenamento local, gravado neste site pelo Pixel da Meta. É uma cópia de _fbc e fica até você retirar a autorização ou limpar os dados do navegador.',
+                  },
+                  {
+                    term: 'lastExternalReferrer e lastExternalReferrerTime',
+                    detail: 'Armazenamento local, gravado neste site pelo Pixel da Meta. Guardam se você veio do Facebook, do Instagram ou de outro lugar, e quando. Ficam até você retirar a autorização ou limpar os dados do navegador.',
                   },
                 ],
               },
               {
                 type: 'p' as const,
-                text: 'A Meta recebe a página visitada, dados técnicos do navegador e o aviso de que houve um contato. Desligamos a coleta automática de cliques e de campos: nome, e-mail, telefone e mensagem não são enviados. Se você usa o Facebook ou o Instagram no mesmo navegador, a Meta pode ligar a visita à sua conta, conforme as regras dela.',
+                text: 'A Meta recebe a página visitada, de onde veio a visita, dados técnicos do navegador e o aviso de que houve um contato, com o assunto ou o canal escolhido. Desligamos a coleta automática de cliques e de campos: nome, e-mail, telefone e mensagem não são enviados. Se você usa o Facebook ou o Instagram no mesmo navegador, a Meta pode ligar a visita à sua conta. Pelos termos dela, esses registros ficam guardados por até dois anos.',
               },
             ],
           },
@@ -134,9 +142,18 @@ export const cookiePolicy: Policy = {
       blocks: [
         {
           type: 'p',
-          text: 'O aviso aparece na primeira visita e a sua resposta vale por 12 meses. Para mudar antes disso, use o botão abaixo ou o link "Preferências de cookies", no rodapé. Quando você retira a autorização, a coleta para na hora e esses cookies são apagados deste navegador. O que já foi registrado fica guardado pelo prazo informado acima.',
+          text: `O aviso aparece na primeira visita e a sua resposta vale por 12 meses. Para mudar antes disso, use o botão abaixo ou o link "Preferências de cookies", no rodapé. Quando você retira a autorização, a coleta para na hora, e o que o Google ${ads ? 'e a Meta guardaram' : 'guardou'} neste navegador é apagado. O que já foi registrado fica guardado pelo prazo informado acima.`,
         },
         { type: 'consent', label: 'Abrir as preferências' },
+        ...(ads
+          ? [
+              {
+                type: 'p' as const,
+                text: 'A Meta tem ainda um controle próprio. Ele fica na sua conta e vale também para os anúncios baseados no que você faz em outros sites e aplicativos.',
+              },
+              { type: 'link' as const, label: 'Preferências de anúncios da Meta', href: 'https://www.facebook.com/adpreferences' },
+            ]
+          : []),
       ],
     },
     {

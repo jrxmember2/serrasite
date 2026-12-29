@@ -80,7 +80,7 @@ Veja `.env.example`. As do site valem no momento do build e são opcionais:
 | `NEXT_PUBLIC_SITE_URL` | domínio usado em canonical, sitemap e imagem social |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | e-mail de contato |
 | `NEXT_PUBLIC_WHATSAPP_URL`, `NEXT_PUBLIC_LINKEDIN_URL`, `NEXT_PUBLIC_INSTAGRAM_URL` | trocam o canal; em branco, o canal some do site |
-| `NEXT_PUBLIC_META_PIXEL_ID` | número do Pixel da Meta. Em branco, o Pixel não existe no site |
+| `NEXT_PUBLIC_META_PIXEL_ID` | troca o número do Pixel da Meta; em branco, o Pixel some do site |
 
 As do formulário são lidas com o contêiner no ar. Trocar uma pede só reiniciar, sem novo build:
 
@@ -101,7 +101,9 @@ O Google Analytics (propriedade "Site Serratech", `G-GFRYMZW2EX`) e o Pixel da M
 - A resposta fica no navegador da pessoa por 12 meses. "Preferências de cookies", no rodapé, reabre a pergunta.
 - Fora de `serratech.tec.br` o aviso funciona e nada é enviado: a prévia não conta visita.
 - Eventos: visitas por página, `generate_lead` (mensagem enviada, com o assunto) e `contact` (clique no WhatsApp ou no e-mail). Nome, e-mail, telefone e mensagem nunca vão junto.
-- Para ligar o Pixel, basta o número em `NEXT_PUBLIC_META_PIXEL_ID`. O aviso ganha a categoria Publicidade, as duas políticas passam a falar dela e quem já respondeu é perguntado de novo.
+- O Pixel é o conjunto de dados "Site Serratech" (`1357260046530257`), no portfólio "Serratech Soluções Digitais" da Meta. Com a variável em branco, o aviso perde a categoria Publicidade e as políticas deixam de falar dela.
+- No Gerenciador de Eventos ficam desligados a correspondência avançada automática, os eventos automáticos e a API de Conversões. As políticas prometem que a Meta não recebe o que a pessoa escreve: ligar um deles pede mudar o texto antes.
+- A Meta descarta visita de navegador automatizado. Para ver os eventos saindo, teste num Chrome comum.
 - Na propriedade do Google, "Alterações na página de acordo com os eventos do histórico de navegação" fica desligada. O site conta as trocas de página, e ligar de novo conta em dobro.
 
 ## Publicação

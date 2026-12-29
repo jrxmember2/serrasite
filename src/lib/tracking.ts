@@ -59,10 +59,15 @@ function load(src: string) {
   document.head.append(script);
 }
 
-/** Apaga os cookies de quem mudou de ideia. */
+/** Apaga o que ficou no navegador de quem mudou de ideia. O Pixel usa também o armazenamento local. */
 function forget(names: RegExp) {
   for (const name of document.cookie.split('; ').map((item) => item.split('=')[0])) {
     if (names.test(name)) document.cookie = `${name}=; max-age=0; path=/; domain=${location.hostname}`;
+  }
+  try {
+    for (const name of Object.keys(localStorage)) if (names.test(name)) localStorage.removeItem(name);
+  } catch {
+    // Armazenamento bloqueado: não há o que apagar.
   }
 }
 
@@ -103,7 +108,7 @@ function meta(ads: boolean) {
     fbq('track', 'PageView');
     load('https://connect.facebook.net/en_US/fbevents.js');
   }
-  if (!ads) forget(/^_fb[pc]$/);
+  if (!ads) forget(/^(_fb[pc]|multiFbc|lastExternalReferrer(Time)?)$/);
 }
 
 /** Liga o que foi aceito e desliga o que foi recusado. É chamada de novo quando a pessoa muda de ideia. */
