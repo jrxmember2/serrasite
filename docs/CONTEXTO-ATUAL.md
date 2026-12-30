@@ -1,6 +1,6 @@
 # Andamento do projeto Serratech
 
-Atualizado em 28/12/2026. Este documento registra o estado do projeto para a próxima retomada.
+Atualizado em 30/12/2026. Este documento registra o estado do projeto para a próxima retomada.
 
 ## Onde estamos
 
@@ -91,12 +91,13 @@ Senha e chave secreta ficam só no Coolify e no cofre do Junior, nunca no reposi
 
 ## Pendências fora do código
 
-1. Pedir a indexação de `/contato` e `/portal-cliente` no Search Console: a cota do dia acabou nas outras nove. As duas já estão no sitemap.
-2. Na Meta, antes de anunciar: ligar o conjunto de dados "Site Serratech" à conta de anúncios, que já foi criada. O domínio `serratech.tec.br` foi verificado em 29/12/2026, por um registro TXT na Cloudflare que não deve ser apagado.
-3. Revisão de Cloudflare e Traefik marcada para 20/12, sem registro de que foi feita.
-4. Decidir o destino dos arquivos antigos de `public/` que o site novo não usa (fontes, fotos de banco de imagem e capturas antigas).
-5. A Cloudflare acrescenta ao `robots.txt` bloqueios para robôs de IA, entre eles o da Meta AI. O Junior decidiu deixar assim. Google e prévias do Facebook, do WhatsApp e do LinkedIn não são afetados.
-6. As páginas de planos continuam no ar nos domínios dos próprios produtos, e a Âncora Line mantém os pacotes dela. Este projeto só deixou de apontar para elas.
+1. Mandar uma mensagem de teste por `/contato`, com uma pessoa passando pelo Turnstile. A entrega por SMTP já foi testada, mas sem essa etapa.
+2. Pedir a indexação de `/contato` e `/portal-cliente` no Search Console: a cota do dia acabou nas outras nove. As duas já estão no sitemap.
+3. Na Meta, antes de anunciar: ligar o conjunto de dados "Site Serratech" à conta de anúncios, que já foi criada. O domínio `serratech.tec.br` foi verificado em 29/12/2026, por um registro TXT na Cloudflare que não deve ser apagado.
+4. Revisão de Cloudflare e Traefik marcada para 20/12, sem registro de que foi feita.
+5. Decidir o destino dos arquivos antigos de `public/` que o site novo não usa (fontes, fotos de banco de imagem e capturas antigas).
+6. A Cloudflare acrescenta ao `robots.txt` bloqueios para robôs de IA, entre eles o da Meta AI. O Junior decidiu deixar assim. Google e prévias do Facebook, do WhatsApp e do LinkedIn não são afetados.
+7. As páginas de planos continuam no ar nos domínios dos próprios produtos, e a Âncora Line mantém os pacotes dela. Este projeto só deixou de apontar para elas.
 
 ## Material local
 
