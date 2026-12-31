@@ -1,6 +1,6 @@
 # Andamento do projeto Serratech
 
-Atualizado em 30/12/2026. Este documento registra o estado do projeto para a próxima retomada.
+Atualizado em 31/12/2026. Este documento registra o estado do projeto para a próxima retomada.
 
 ## Onde estamos
 
@@ -57,7 +57,7 @@ Terceira leva, depois da aprovação:
 ## Configuração da produção
 
 1. **Formulário:** sai pela conta de e-mail do domínio, com uma senha de aplicativo só do site, e chega ao grupo `naoresponda@`, que entrega nas caixas da equipe. `SMTP_FROM` e `CONTACT_TO` são o grupo.
-2. **Turnstile:** widget "Site serratech.tec.br - contato", modo Managed, só para `serratech.tec.br`. Sem as chaves o formulário funciona, só com os limites por endereço.
+2. **Turnstile:** widget "Site serratech.tec.br - contato", modo Managed, só para `serratech.tec.br`. A caixa só aparece quando a Cloudflare desconfia; sem a verificação, o servidor recusa o envio. Confirmado com uma mensagem real em 31/12/2026. Sem as chaves o formulário funciona, só com os limites por endereço.
 3. **Google Analytics:** propriedade "Site Serratech", fluxo `G-GFRYMZW2EX`. Retenção de 14 meses, `generate_lead` como evento principal, dimensão "Assunto do contato" e contagem por histórico de navegação desligada (o site conta as trocas de página).
 4. **Pixel da Meta:** conjunto de dados "Site Serratech" (`1357260046530257`), no portfólio "Serratech Soluções Digitais". Criado em 28/12/2026, com os termos aceitos com autorização do Junior e sem a API de Conversões. O número está em `src/content/site.ts` (`pixelId`).
 5. **Deploy:** é automático a cada push na `main` do GitHub (28/12/2026), com checagem de saúde antes de trocar a versão. Os detalhes estão em "Publicação", no README. A imagem anterior fica guardada para voltar atrás; as variáveis `VITE_*` são do site antigo e só servem a esse retorno.
@@ -91,13 +91,12 @@ Senha e chave secreta ficam só no Coolify e no cofre do Junior, nunca no reposi
 
 ## Pendências fora do código
 
-1. Mandar uma mensagem de teste por `/contato`, com uma pessoa passando pelo Turnstile. A entrega por SMTP já foi testada, mas sem essa etapa.
-2. Pedir a indexação de `/contato` e `/portal-cliente` no Search Console: a cota do dia acabou nas outras nove. As duas já estão no sitemap.
-3. Na Meta, antes de anunciar: ligar o conjunto de dados "Site Serratech" à conta de anúncios, que já foi criada. O domínio `serratech.tec.br` foi verificado em 29/12/2026, por um registro TXT na Cloudflare que não deve ser apagado.
-4. Revisão de Cloudflare e Traefik marcada para 20/12, sem registro de que foi feita.
-5. Decidir o destino dos arquivos antigos de `public/` que o site novo não usa (fontes, fotos de banco de imagem e capturas antigas).
-6. A Cloudflare acrescenta ao `robots.txt` bloqueios para robôs de IA, entre eles o da Meta AI. O Junior decidiu deixar assim. Google e prévias do Facebook, do WhatsApp e do LinkedIn não são afetados.
-7. As páginas de planos continuam no ar nos domínios dos próprios produtos, e a Âncora Line mantém os pacotes dela. Este projeto só deixou de apontar para elas.
+1. Pedir a indexação de `/contato` e `/portal-cliente` no Search Console: a cota do dia acabou nas outras nove. As duas já estão no sitemap.
+2. Na Meta, antes de anunciar: ligar o conjunto de dados "Site Serratech" à conta de anúncios, que já foi criada. O domínio `serratech.tec.br` foi verificado em 29/12/2026, por um registro TXT na Cloudflare que não deve ser apagado.
+3. Revisão de Cloudflare e Traefik marcada para 20/12, sem registro de que foi feita.
+4. Decidir o destino dos arquivos antigos de `public/` que o site novo não usa (fontes, fotos de banco de imagem e capturas antigas).
+5. A Cloudflare acrescenta ao `robots.txt` bloqueios para robôs de IA, entre eles o da Meta AI. O Junior decidiu deixar assim. Google e prévias do Facebook, do WhatsApp e do LinkedIn não são afetados.
+6. As páginas de planos continuam no ar nos domínios dos próprios produtos, e a Âncora Line mantém os pacotes dela. Este projeto só deixou de apontar para elas.
 
 ## Material local
 
